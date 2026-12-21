@@ -2,47 +2,56 @@
   <img src="assets/header.svg" width="100%" alt="Hi, I'm Krish. AI Product Strategist. I turn AI bets into working prototypes."/>
 </p>
 
-I work on AI product strategy. When an idea looks worth it, I build a version people can click instead of writing a deck about it. Those prototypes live here: some are live, some are open source, and a few stay private while I work on them.
-
-### Featured prototypes
+### Selected work
 
 <!-- cards:start -->
 <p align="center">
-<a href="https://high-signal-dashboard.krishayd.workers.dev"><img src="assets/cards/high-signal.svg" width="49%" alt="High Signal: A dashboard that scrapes my sources every 30 minutes and keeps only what matters."/></a>
-<a href="https://chromewebstore.google.com/detail/hjheejhcljcogddbecincobcahmakkld"><img src="assets/cards/full-page-screenshot.svg" width="49%" alt="Full Page Shot: Chrome extension: capture whole pages, annotate, redact and export as PNG or PDF."/></a>
-</p>
-<p align="center">
-<a href="https://github.com/kriai/realtone"><img src="assets/cards/realtone.svg" width="49%" alt="realtone: A Claude Code skill that strips AI writing patterns, using 50 tells and a QA pass."/></a>
-<a href="https://coa-intelligence-platform.vercel.app"><img src="assets/cards/coa-intelligence.svg" width="49%" alt="CoA Intelligence: Claude reads legacy chart-of-accounts files, flags problems and exports to NetSuite."/></a>
-</p>
-<p align="center">
-<a href="https://github.com/kriai/equity-research-journal"><img src="assets/cards/research-journal.svg" width="49%" alt="Research Journal: My equity-research notes as a fast, searchable site, one row per company."/></a>
-<img src="assets/cards/workmap.svg" width="49%" alt="Workmap: AI transformation in one flow: interview, map the workflow, rank it, measure impact."/>
+<a href="https://high-signal-dashboard.krishayd.workers.dev"><img src="assets/cards/high-signal.svg" width="352" alt="High Signal (live). Collects AI news from my favorite sources and ranks the stories every hour."/></a>
+<img src="assets/cards/kite-dashboard.svg" width="352" alt="Kite Dashboard (private). Shows why I bought each stock alongside how it performed against the market."/>
+<img src="assets/cards/evidence-intelligence.svg" width="352" alt="Evidence Intelligence (private). Checks claims against source documents and traces each finding to the exact paragraph."/>
+<img src="assets/cards/trove.svg" width="352" alt="Trove (private). Finds saved pages from a description, even when I forget the title or URL."/>
+<a href="https://chromewebstore.google.com/detail/hjheejhcljcogddbecincobcahmakkld"><img src="assets/cards/full-page-screenshot.svg" width="352" alt="Full Page Shot (chrome). Capture an entire webpage, mark it up, hide sensitive details and save a PNG or PDF."/></a>
+<img src="assets/cards/pixeltasks.svg" width="352" alt="PixelTasks (private). Turns a Slack command or a pasted list into tasks for my team."/>
 </p>
 <!-- cards:end -->
 
-### How I work
+### Claude Code skills I maintain
+
+<!-- skills:start -->
+<p align="center">
+<img src="assets/cards/design-skill.svg" width="352" alt="Design Skill (private). My picks for UI and motion libraries, reviewed weekly."/>
+<a href="https://github.com/kriai/realtone"><img src="assets/cards/realtone.svg" width="352" alt="realtone (open source). Edits out 50 common AI writing habits, then reviews the rewrite."/></a>
+</p>
+<!-- skills:end -->
+
+### Inside High Signal
+
+A quiet news day and a broken scraper can look identical. I built [High Signal](https://high-signal-dashboard.krishayd.workers.dev) to keep the last good feed when a refresh finds no stories or reaches fewer than half its sources.
 
 <p align="center">
-  <img src="assets/loop.svg" width="100%" alt="Signal, then Bet, then Prototype, then Learn, and repeat."/>
+  <img src="assets/pipeline.svg" width="100%" alt="An hourly job fetches stories and checks source coverage. It publishes the new feed if the checks pass and keeps the previous feed if they fail."/>
 </p>
 
-### Recently shipped
+[Publishing check](https://github.com/kriai/high-signal-dashboard/blob/7e1c87838b8fd4fc036fc5a16ea965e8afeb8091/pipeline.py#L445-L455) · [Outage test](https://github.com/kriai/high-signal-dashboard/blob/7e1c87838b8fd4fc036fc5a16ea965e8afeb8091/tests/test_pipeline.py#L75-L85)
 
-<!-- recent:start -->
-- `16 Dec` &nbsp; [**high-signal-dashboard**](https://github.com/kriai/high-signal-dashboard)
-- `22 Nov` &nbsp; [**file-extension**](https://github.com/kriai/file-extension)
-- `03 Sep` &nbsp; [**nova-hub**](https://github.com/kriai/nova-hub)
-- `22 Jul` &nbsp; [**equity-research-journal**](https://github.com/kriai/equity-research-journal) · Personal equity-research journal - searchable notes on companies I've studied. Astro + Netlify
-- `10 Jun` &nbsp; [**ai-crm**](https://github.com/kriai/ai-crm)
-<!-- recent:end -->
+### On GitHub
 
 <p align="center">
   <img src="assets/stats.svg" width="100%" alt="GitHub stats"/>
   <br/>
-  <sub>Regenerated by a GitHub Action · last refreshed <!-- updated -->21 Dec 2026<!-- /updated --></sub>
+  <sub>Stats updated <!-- updated -->21 Dec 2026<!-- /updated --></sub>
+</p>
+
+<!-- recent:start -->
+<p align="center"><sub>Recent push · <a href="https://github.com/kriai/high-signal-dashboard">high-signal-dashboard</a> · 16 Dec 2026</sub></p>
+<!-- recent:end -->
+
+<p align="center">
+  <a href="https://coa-intelligence-platform.vercel.app">CoA&nbsp;Intelligence</a> ·
+  <a href="https://github.com/kriai/claude-commander">Command&nbsp;Atlas</a> ·
+  <a href="https://github.com/kriai?tab=repositories">All&nbsp;repos →</a>
 </p>
 
 <p align="center">
-  <img src="assets/footer.svg" width="100%" alt=""/>
+  <img src="assets/footer.svg" width="100%" alt="Every repo here started as a question."/>
 </p>

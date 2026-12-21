@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="208" viewBox="0 0 960 208" role="img" aria-label="High Signal checks each refresh before publishing. A failed check keeps the previous feed.">
+  <title>High Signal checks each refresh before publishing. A failed check keeps the previous feed.</title>
+  <style>
+    text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif }
+    .mono { font-family: SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace }
+    .orbit {animation:expand 5s ease-in-out infinite}
+    @keyframes expand {0%,100% {transform:scale(.84);opacity:.8} 50% {transform:scale(1.32);opacity:.22}}
+    .pulse {animation:breathe 5s ease-in-out infinite}
+    @keyframes breathe {50% {transform:scale(.86)}}
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    .packet {stroke-dasharray:14 340;animation:travel 5s linear infinite}
+    .fallback {animation-delay:-2.5s}
+    @keyframes travel {from {stroke-dashoffset:14} to {stroke-dashoffset:-340}}
+    @media (max-width:600px) {
+      .detail {display:none}
+      .stage text {font-size:30px}
+      .output text {font-size:29px}
+    }
+  </style>
+  <clipPath id="frame"><rect width="960" height="208" rx="18"/></clipPath>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="208" fill="#f6f5ef"/>
+      <path d="M198 104H298m-10-9 10 9-10 9" stroke="#585955" stroke-width="2.5" fill="none"/>
+      <g fill="none" stroke="#b73116" stroke-width="3" stroke-linecap="round">
+        <circle cx="110" cy="68" r="22"/>
+        <path d="M110 55v14l10 6"/>
+        <path d="M371 67h12l7-15 10 33 8-18h16"/>
+      </g>
+      <g class="stage">
+        <text x="110" y="132" font-size="27" font-weight="700" letter-spacing="-0.6" text-anchor="middle" fill="#191a19">Fetch</text>
+        <text x="397" y="132" font-size="27" font-weight="700" letter-spacing="-0.6" text-anchor="middle" fill="#191a19">Validate</text>
+      </g>
+      <g class="detail">
+        <text x="110" y="164" font-size="19" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#585955">Hourly job</text>
+        <text x="397" y="164" font-size="19" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#585955">Source coverage</text>
+      </g>
+        <path d="M490 104H535Q555 104 555 80T579 56H626" stroke="#262725" stroke-opacity=".45" stroke-width="2" fill="none"/>
+        <path class="packet" d="M490 104H535Q555 104 555 80T579 56H626" stroke="#262725" stroke-width="4" fill="none"/>
+        <rect x="626" y="24" width="307" height="64" rx="14" fill="#262725" fill-opacity=".065" stroke="#262725" stroke-opacity=".5"/>
+        <g transform="translate(657 56)" stroke="#262725" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M-9 0l6 6 12-13"/>
+        </g>
+        <g class="output"><text x="684" y="65" font-size="25" font-weight="600" letter-spacing="-0.5" text-anchor="start" fill="#191a19">Publish new feed</text></g>
+        <path d="M490 104H535Q555 104 555 128T579 152H626" stroke="#d63c1b" stroke-opacity=".45" stroke-width="2" fill="none"/>
+        <path class="packet fallback" d="M490 104H535Q555 104 555 128T579 152H626" stroke="#d63c1b" stroke-width="4" fill="none"/>
+        <rect x="626" y="120" width="307" height="64" rx="14" fill="#d63c1b" fill-opacity=".065" stroke="#d63c1b" stroke-opacity=".5"/>
+        <g transform="translate(657 152)" stroke="#d63c1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M-9 1a9 9 0 1 1 3 6M-9-7v8h8"/>
+        </g>
+        <g class="output"><text x="684" y="161" font-size="25" font-weight="600" letter-spacing="-0.5" text-anchor="start" fill="#191a19">Keep last feed</text></g>
+  </g>
+  <rect x=".5" y=".5" width="959" height="207" rx="17.5" stroke="#cfcec7" fill="none"/>
+</svg>

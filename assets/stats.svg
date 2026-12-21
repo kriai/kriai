@@ -1,31 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-label="64 repos, 12 live deployments, 5 languages, building since Aug 2022">
-  <defs>
-    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0d16"/><stop offset="1" stop-color="#11132a"/></linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="132" viewBox="0 0 960 132" role="img" aria-label="64 repos, 12 with a site, 5 languages, building since Aug 2022">
+  <title>64 repos, 12 with a site, 5 languages, building since Aug 2022</title>
   <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; } .mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; }
+    text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif }
+    .mono { font-family: SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace }
+    .orbit {animation:expand 5s ease-in-out infinite}
+    @keyframes expand {0%,100% {transform:scale(.84);opacity:.8} 50% {transform:scale(1.32);opacity:.22}}
+    .pulse {animation:breathe 5s ease-in-out infinite}
+    @keyframes breathe {50% {transform:scale(.86)}}
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    .index-line {animation:read 12s ease-in-out infinite}
+    @keyframes read {50% {stroke-dashoffset:-862}}
+    @media (max-width:600px) {
+      .caption text {font-size:29px;transform:translateY(6px)}
+    }
   </style>
-  <rect width="1200" height="170" rx="28" fill="url(#bg)"/>
-  <rect x="0.5" y="0.5" width="1199" height="169" rx="28" fill="none" stroke="#fff" stroke-opacity="0.08"/>
-  <g>
-    <rect x="30" y="30" width="276" height="110" rx="20" fill="#fff" fill-opacity="0.035" stroke="#fff" stroke-opacity="0.09"/>
-    <text x="58" y="90" class="sans" font-size="42" font-weight="800" letter-spacing="-1.5" fill="url(#ink)">64</text>
-    <text x="58" y="118" class="mono" font-size="13" letter-spacing="1" fill="#9ca3af">PROTOTYPES &amp; REPOS</text>
+  <clipPath id="frame"><rect width="960" height="132" rx="18"/></clipPath>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="132" fill="#f6f5ef"/>
+    <path d="M28 15H932" stroke="#cfcec7" stroke-dasharray="2 6"/><path class="index-line" d="M28 15H932" stroke="#f44623" stroke-width="3" stroke-dasharray="42 910"/><text x="120" y="69" font-size="44" font-weight="700" letter-spacing="-1.5" text-anchor="middle" fill="#191a19">64</text><g class="caption"><text x="120" y="100" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#585955">Repositories</text></g><path d="M240 28v76" stroke="#cfcec7"/><text x="360" y="69" font-size="44" font-weight="700" letter-spacing="-1.5" text-anchor="middle" fill="#191a19">12</text><g class="caption"><text x="360" y="100" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#585955">With a site</text></g><path d="M480 28v76" stroke="#cfcec7"/><text x="600" y="69" font-size="44" font-weight="700" letter-spacing="-1.5" text-anchor="middle" fill="#191a19">5</text><g class="caption"><text x="600" y="100" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#585955">Languages</text></g><path d="M720 28v76" stroke="#cfcec7"/><text x="840" y="69" font-size="44" font-weight="700" letter-spacing="-1.5" text-anchor="middle" fill="#191a19">Aug 2022</text><g class="caption"><text x="840" y="100" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#585955">Building since</text></g>
   </g>
-  <g>
-    <rect x="318" y="30" width="276" height="110" rx="20" fill="#fff" fill-opacity="0.035" stroke="#fff" stroke-opacity="0.09"/>
-    <text x="346" y="90" class="sans" font-size="42" font-weight="800" letter-spacing="-1.5" fill="url(#ink)">12</text>
-    <text x="346" y="118" class="mono" font-size="13" letter-spacing="1" fill="#9ca3af">LIVE DEPLOYMENTS</text>
-  </g>
-  <g>
-    <rect x="606" y="30" width="276" height="110" rx="20" fill="#fff" fill-opacity="0.035" stroke="#fff" stroke-opacity="0.09"/>
-    <text x="634" y="90" class="sans" font-size="42" font-weight="800" letter-spacing="-1.5" fill="url(#ink)">5</text>
-    <text x="634" y="118" class="mono" font-size="13" letter-spacing="1" fill="#9ca3af">LANGUAGES</text>
-  </g>
-  <g>
-    <rect x="894" y="30" width="276" height="110" rx="20" fill="#fff" fill-opacity="0.035" stroke="#fff" stroke-opacity="0.09"/>
-    <text x="922" y="90" class="sans" font-size="42" font-weight="800" letter-spacing="-1.5" fill="url(#ink)">Aug 2022</text>
-    <text x="922" y="118" class="mono" font-size="13" letter-spacing="1" fill="#9ca3af">BUILDING SINCE</text>
-  </g>
+  <rect x=".5" y=".5" width="959" height="131" rx="17.5" stroke="#cfcec7" fill="none"/>
 </svg>

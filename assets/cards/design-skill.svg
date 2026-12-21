@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="180" viewBox="-6 -6 492 180" role="img" aria-label="Design Skill (private). My picks for UI and motion libraries, reviewed weekly.">
+  <title>Design Skill (private). My picks for UI and motion libraries, reviewed weekly.</title>
+  <style>
+    text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif }
+    .mono { font-family: SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace }
+    .orbit {animation:expand 5s ease-in-out infinite}
+    @keyframes expand {0%,100% {transform:scale(.84);opacity:.8} 50% {transform:scale(1.32);opacity:.22}}
+    .pulse {animation:breathe 5s ease-in-out infinite}
+    @keyframes breathe {50% {transform:scale(.86)}}
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    .fan {animation:fan 7s ease-in-out infinite;transform-origin:98px 124px}
+    @keyframes fan {40%,60% {transform:rotate(24deg)}}
+    .stroke {animation:draw 6s ease-in-out infinite;stroke-dasharray:105 115}
+    @keyframes draw {0%,100% {stroke-dashoffset:95} 40%,60% {stroke-dashoffset:0}}
+  </style>
+  <clipPath id="frame"><rect width="480" height="168" rx="12"/></clipPath>
+  <g clip-path="url(#frame)">
+    <rect width="480" height="168" fill="#f6f5ef"/>
+      <g class="fan"><rect x="79" y="28" width="36" height="108" transform="rotate(-37 98 124)" fill="#f6f5ef" stroke="#191a19" stroke-width="1.7"/><rect x="79" y="28" width="36" height="108" transform="rotate(-32 98 124)" fill="#f6f5ef" stroke="#191a19" stroke-width="1.7"/><rect x="79" y="28" width="36" height="108" transform="rotate(-27 98 124)" fill="#f6f5ef" stroke="#191a19" stroke-width="1.7"/><rect x="79" y="28" width="36" height="108" transform="rotate(-22 98 124)" fill="#f6f5ef" stroke="#191a19" stroke-width="1.7"/><rect x="79" y="28" width="36" height="108" transform="rotate(-17 98 124)" fill="#f6f5ef" stroke="#191a19" stroke-width="1.7"/><rect x="79" y="28" width="36" height="108" transform="rotate(-12 98 124)" fill="#f6f5ef" stroke="#191a19" stroke-width="1.7"/><rect x="79" y="28" width="36" height="108" transform="rotate(-7 98 124)" fill="#f6f5ef" stroke="#191a19" stroke-width="1.7"/><rect x="79" y="28" width="36" height="108" transform="rotate(-2 98 124)" fill="#f6f5ef" stroke="#191a19" stroke-width="1.7"/></g><rect x="79" y="28" width="36" height="108" fill="#191a19"/><circle cx="97" cy="49" r="13" fill="#f44623"/><circle cx="97" cy="124" r="3" fill="#f6f5ef"/>
+      <text x="155" y="44" font-size="28" font-weight="700" letter-spacing="-0.75" text-anchor="start" fill="#191a19">Design Skill</text>
+      <text x="156" y="75" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start" fill="#454643">My picks for UI and motion</text><text x="156" y="99" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start" fill="#454643">libraries, reviewed weekly.</text>
+      <text x="156" y="144" class="mono" font-size="15" font-weight="500" letter-spacing="0" text-anchor="start" fill="#585955">private for now</text>
+  </g>
+  <rect x=".5" y=".5" width="479" height="167" rx="11.5" stroke="#cfcec7" fill="none"/>
+</svg>

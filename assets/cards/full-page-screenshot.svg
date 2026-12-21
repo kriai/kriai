@@ -1,42 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="Full Page Shot: Chrome extension: capture whole pages, annotate, redact and export as PNG or PDF.">
-  <title>Full Page Shot</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0d16"/><stop offset="1" stop-color="#121628"/></linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#f472b6" stop-opacity="0.9"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.08"/>
-      <stop offset="0.75" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#a855f7" stop-opacity="0.9"/>
-      <animateTransform attributeName="gradientTransform" type="rotate" values="0 300 160;360 300 160" dur="8s" repeatCount="indefinite"/>
-    </linearGradient>
-    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
-    <radialGradient id="halo"><stop offset="0" stop-color="#a855f7" stop-opacity="0.35"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f472b6" stop-opacity="0"/><stop offset="1" stop-color="#f472b6" stop-opacity="0.55"/></linearGradient>
-    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6" stop-opacity="0"/><stop offset="1" stop-color="#f472b6" stop-opacity="0.45"/></linearGradient>
-    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6" stop-opacity="0.35"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient>
-    <clipPath id="frame"><rect width="600" height="320" rx="22"/></clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="378" viewBox="-6 -6 492 378" role="img" aria-label="Full Page Shot (chrome). Capture an entire webpage, mark it up, hide sensitive details and save a PNG or PDF.">
+  <title>Full Page Shot (chrome). Capture an entire webpage, mark it up, hide sensitive details and save a PNG or PDF.</title>
   <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; }
-    .nudge { animation: nudge 1.8s ease-in-out infinite; }
-    @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+    text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif }
+    .mono { font-family: SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace }
+    .orbit {animation:expand 5s ease-in-out infinite}
+    @keyframes expand {0%,100% {transform:scale(.84);opacity:.8} 50% {transform:scale(1.32);opacity:.22}}
+    .pulse {animation:breathe 5s ease-in-out infinite}
+    @keyframes breathe {50% {transform:scale(.86)}}
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    .strand {animation:undulate 8s ease-in-out infinite;transform-origin:288px 35px}
+    @keyframes undulate {50% {transform:skewX(6deg) scaleY(.94)}}
+    .trace {animation:travel 8s ease-in-out infinite}
+    @keyframes travel {0% {stroke-dashoffset:26} 35%,100% {stroke-dashoffset:-293}}
+    .returns {animation:track 8s ease-in-out infinite}
+    @keyframes track {0%,100% {stroke-dashoffset:-12} 50% {stroke-dashoffset:-82}}
+    .proof {animation:verify 7s ease-in-out infinite}
+    @keyframes verify {35%,55% {transform:translate(-34px,12px)}}
+    .index {animation:sort 12s ease-in-out infinite}
+    @keyframes sort {40%,60% {transform:rotate(-48deg)}}
+    .bookmark {animation:select 12s ease-in-out infinite}
+    @keyframes select {35%,65% {transform:translate(26px,-13px) rotate(-6deg)}}
+    .scan {animation:scan 7s ease-in-out infinite}
+    @keyframes scan {25% {transform:translateY(49px)} 75% {transform:translateY(-49px)}}
+    .stack {animation:stack 6s ease-in-out infinite}
+    @keyframes stack {40%,60% {transform:translateY(36px)}}
   </style>
+  <clipPath id="frame"><rect width="480" height="366" rx="12"/></clipPath>
   <g clip-path="url(#frame)">
-    <rect width="600" height="320" fill="url(#bg)"/>
-    <circle cx="500" cy="120" r="200" fill="url(#halo)"><animate attributeName="r" values="180;220;180" dur="6s" repeatCount="indefinite"/></circle>
+    <rect width="480" height="366" fill="#f6f5ef"/>
+    <defs>
+      <clipPath id="art"><path d="M0 0H480V201H0Z"/></clipPath>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+        <path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="#191a19" stroke-width="1.1"/>
+      </pattern>
+    </defs>
+    <g clip-path="url(#art)">
+    <path d="M138 53C204 96 262-19 329 28V162C260 117 200 231 138 187Z" fill="#191a19"/>
+    <path d="M132 48C198 91 256-24 323 23V157C254 112 194 226 132 182Z" stroke="#191a19" stroke-width="1.6" fill="#f6f5ef"/>
+    <path d="M144 65c57 26 105-71 168-32M144 70c57 26 105-71 168-32M144 75c57 26 105-71 168-32 M144 90c57 26 105-71 168-32M144 96c57 26 105-71 168-32M144 102c57 26 105-71 168-32M144 108c57 26 105-71 168-32M144 114c57 26 105-71 168-32M144 120c57 26 105-71 168-32M144 126c57 26 105-71 168-32M144 132c57 26 105-71 168-32M144 138c57 26 105-71 168-32M144 144c57 26 105-71 168-32M144 150c57 26 105-71 168-32M144 156c57 26 105-71 168-32" fill="none" stroke="#191a19" stroke-width="1.5"/>
+    <path d="M104 86V58h28M330 35h30v28M104 146v30h28m198-14h30v-30" stroke="#191a19" stroke-width="2.5" fill="none"/>
+    <clipPath id="sheet"><path d="M132 48C198 91 256-24 323 23V157C254 112 194 226 132 182Z"/></clipPath>
+    <g clip-path="url(#sheet)">
+      <path class="scan" d="M125 107H330V119H125Z" fill="#f44623" opacity=".25"/>
+    </g>
+    <g class="scan">
+      <path d="M90 108H372" stroke="#f44623" stroke-width="2.5"/>
+      <path d="M90 102l8 6-8 6ZM372 102l-8 6 8 6Z" fill="#f44623"/>
+    </g>
+    <g transform="translate(410 173) scale(-0.48 0.48)" fill="#191a19">
+      <path d="M-5 -83Q-13 -97 -3 -100Q7 -102 8 -95L10 -90H8Q9 -84 3 -84L4 -80
+               Q11 -77 11 -68L13 -51 10 -44 8 -61 10 -40Q2 -36 -11 -41L-10 -58
+               L-13 -49 -10 -44 -12 -41Q-19 -46 -17 -54L-14 -72Q-13 -78 -5 -80Z"/>
+      <path d="M-9-44L7-43 18-23 8-5 0-5 7-22-1-31-8-16-22-3-27-7-16-24ZM-28-8l9 5 1 3h-12ZM0-6l7 1 6 5H-2Z"/>
+      <path d="M-5 -5L-76 0 -18 1 10 0Z" opacity=".27"/>
+    </g></g>
+    <text x="24" y="34" class="mono" font-size="15" font-weight="600" letter-spacing="1" text-anchor="start" fill="#b73116">05</text>
+    <path d="M55 21l-5 15" stroke="#585955" stroke-width="1.5"/>
+    <text x="65" y="34" class="mono" font-size="14" font-weight="500" letter-spacing="1" text-anchor="start" fill="#191a19">CHROME</text>
+    <path d="M445 28h12m-6-6v12" stroke="#585955"/>
+    <path d="M26 316H454" stroke="#cfcec7"/>
+    <text x="25" y="236" font-size="32" font-weight="700" letter-spacing="-1" text-anchor="start" fill="#191a19">Full Page Shot</text>
+        <path d="M435 236l17-17m-15 0h15v15" fill="none" stroke="#f44623" stroke-width="2.8"/>
+        <text x="454" y="346" class="mono" font-size="15" font-weight="600" letter-spacing="0" text-anchor="end" fill="#b73116">add to chrome</text>
+    <text x="26" y="267" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start" fill="#454643">Capture an entire webpage, mark it up, hide</text><text x="26" y="291" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start" fill="#454643">sensitive details and save a PNG or PDF.</text>
+    <text x="26" y="346" class="mono" font-size="14.5" font-weight="400" letter-spacing="0" text-anchor="start" fill="#585955">Manifest V3 · JavaScript</text>
   </g>
-  <rect x="1" y="1" width="598" height="318" rx="21" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
-  <rect x="36" y="34" width="176" height="30" rx="15" fill="#f472b6" fill-opacity="0.1" stroke="#f472b6" stroke-opacity="0.35"/>
-  <circle cx="52" cy="49" r="4.5" fill="#f472b6"/>
-  <text x="64" y="54" class="mono" font-size="12" letter-spacing="1.5" fill="#f472b6">CHROME WEB STORE</text>
-  <text x="36" y="118" class="sans" font-size="32" font-weight="800" letter-spacing="-1" fill="url(#title)">Full Page Shot</text>
-  <text x="36" y="156" class="sans" font-size="17" fill="#9ca3af"><tspan x="36" dy="0">Chrome extension: capture whole</tspan><tspan x="36" dy="25">pages, annotate, redact and export</tspan><tspan x="36" dy="25">as PNG or PDF.</tspan></text>
-  <rect x="36" y="258" width="102" height="26" rx="13" fill="#fff" fill-opacity="0.05" stroke="#fff" stroke-opacity="0.12"/><text x="87" y="275.5" text-anchor="middle" class="mono" font-size="12" fill="#cbd5e1">Manifest V3</text><rect x="146.3" y="258" width="95" height="26" rx="13" fill="#fff" fill-opacity="0.05" stroke="#fff" stroke-opacity="0.12"/><text x="194" y="275.5" text-anchor="middle" class="mono" font-size="12" fill="#cbd5e1">JavaScript</text>
-  <g transform="translate(372 46)">
-      <rect x="20" y="22" width="160" height="126" rx="10" fill="#fff" fill-opacity="0.04" stroke="#fff" stroke-opacity="0.16"/>
-      <path d="M20 40H180" stroke="#fff" stroke-opacity="0.12"/>
-      <circle cx="32" cy="31" r="2.6" fill="#fff" fill-opacity="0.25"/><circle cx="42" cy="31" r="2.6" fill="#fff" fill-opacity="0.25"/><circle cx="52" cy="31" r="2.6" fill="#fff" fill-opacity="0.25"/>
-      <rect x="30" y="52" width="120" height="7" rx="3.5" fill="#fff" fill-opacity="0.12"/><rect x="38" y="69" width="96" height="7" rx="3.5" fill="#fff" fill-opacity="0.12"/><rect x="38" y="86" width="132" height="7" rx="3.5" fill="#fff" fill-opacity="0.12"/><rect x="30" y="103" width="80" height="7" rx="3.5" fill="#fff" fill-opacity="0.12"/><rect x="38" y="120" width="110" height="7" rx="3.5" fill="#fff" fill-opacity="0.12"/><rect x="38" y="137" width="70" height="7" rx="3.5" fill="#fff" fill-opacity="0.12"/>
-      <rect x="20" y="40" width="160" height="22" fill="url(#scan)"><animate attributeName="y" values="40;126;40" dur="3.2s" repeatCount="indefinite"/></rect>
-      <g><path d="M12 30V14H28" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M172 14H188V30" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M188 140V156H172" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 156H12V140" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round"/><animate attributeName="opacity" values="0.35;1;0.35" dur="1.6s" repeatCount="indefinite"/></g></g>
-  <g class="nudge"><text x="564" y="276" text-anchor="end" class="mono" font-size="13" fill="#f472b6">add to chrome →</text></g>
+  <rect x=".5" y=".5" width="479" height="365" rx="11.5" stroke="#cfcec7" fill="none"/>
 </svg>
