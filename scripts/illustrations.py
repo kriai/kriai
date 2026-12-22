@@ -1,6 +1,6 @@
 """Kinetic ink drawings for the profile. All coordinates are local to each SVG."""
 
-from math import cos, exp, sin
+from math import cos, exp, pi, sin
 from random import Random
 
 INK = "#191a19"
@@ -217,6 +217,53 @@ def tasks():
     <path d="M208 36v63m64-63v63" fill="none" stroke="{RED}" stroke-dasharray="3 4"/>
     <g class="stack">{cube(240,34,True)}</g>
     {figure(305,102,58,-1,coat=True)}"""
+
+
+def workflow():
+    """One red thread runs from a tangle, past a prototype, to a load test."""
+    ground = 208
+    loops = []
+    for k in range(9):
+        pts = []
+        for i in range(241):
+            t = 2*pi*i/240
+            r = (36+k*4.2)*(1 + .3*sin(5*t+k) + .16*cos(8*t-k*1.7))
+            pts.append(f'{178+.98*r*cos(2*t+k*.45):.1f},{116+.82*r*sin(3*t+k*.3):.1f}')
+        loops.append(f'<polyline points="{" ".join(pts)}"/>')
+    # The top strand sags most and the bottom one stays straight.
+    strands = []
+    for i in range(17):
+        y = 96+i*6.6
+        sag = 60*(1-i/16)**1.25
+        pts = ' '.join(f'{x},{y+sag*exp(-((x-800)/46)**2):.1f}' for x in range(676, 925, 4))
+        strands.append(f'<polyline class="give" style="transform-origin:0 {y:.1f}px" points="{pts}"/>')
+    thread = (f'M178 116C226 60 262 96 268 140S292 {ground} 330 {ground}H640'
+              f'C660 {ground} 656 202.6 676 202.6H960')
+    return f"""
+    <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="{INK}" stroke-width="1.1"/>
+    </pattern></defs>
+    <path d="M36 {ground}H924" stroke="{MUTED}" stroke-dasharray="3 5" opacity=".7"/>
+    <g class="knot" fill="none" stroke="{INK}" stroke-width="1.25">{''.join(loops)}</g>
+    {figure(62,ground,52)}
+    <path d="{thread}" fill="none" stroke="{RED}" stroke-width="2.4"/>
+    <path class="packet" d="{thread}" pathLength="100" fill="none" stroke="{RED}" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="178" cy="116" r="9" fill="{RED}"/>
+    <g stroke="{INK}" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M388 48l14-14H586V174L572 188Z" fill="{INK}"/>
+      <rect x="388" y="48" width="184" height="140" fill="{PAPER}"/>
+      <path d="M388 70H572"/>
+      <path d="M400 59h.1m9 0h.1m9 0h.1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="402" y="84" width="54" height="90" fill="url(#hatch)"/>
+      <path d="M470 90h88M470 102h88M470 114h60" stroke-width="2.4"/>
+    </g>
+    <rect x="470" y="138" width="70" height="32" rx="4" fill="{RED}"/>
+    <circle class="ring" cx="504" cy="154" r="30" fill="none" stroke="{RED}" stroke-width="2"/>
+    <path class="cursor" d="M512 152v31l8-7 6 13 7-3-6-13h11Z" fill="{INK}" stroke="{PAPER}" stroke-width="2"/>
+    <g fill="none" stroke="{INK}" stroke-width="1.5">{''.join(strands)}</g>
+    <path d="M676 90V{ground}M924 90V{ground}" stroke="{INK}" stroke-width="5"/>
+    <circle class="weight" cx="800" cy="121" r="34" fill="{INK}"/>
+    {figure(646,ground,52)}"""
 
 
 SCENES = {"signal": signal, "kite": kite, "evidence": evidence,

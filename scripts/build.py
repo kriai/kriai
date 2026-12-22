@@ -13,7 +13,7 @@ from pathlib import Path
 from textwrap import wrap
 from xml.sax.saxutils import escape, quoteattr
 
-from illustrations import INK, PAPER, RED, MUTED, RULE, plate, portrait
+from illustrations import INK, PAPER, RED, MUTED, RULE, plate, portrait, workflow
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -192,48 +192,41 @@ def skill_card(skill):
     """, css, radius=12, padding=6)
 
 
-def pipeline():
-    """Illustrate the decision to replace the current High Signal feed."""
+def how_i_work():
     css = """
-    .packet {stroke-dasharray:14 340;animation:travel 5s linear infinite}
-    .fallback {animation-delay:-2.5s}
-    @keyframes travel {from {stroke-dashoffset:14} to {stroke-dashoffset:-340}}
+    .knot {transform-origin:178px 116px;animation:turn 40s linear infinite}
+    @keyframes turn {to {transform:rotate(360deg)}}
+    .packet {stroke-dasharray:5 105;animation:travel 7s linear infinite}
+    @keyframes travel {from {stroke-dashoffset:5} to {stroke-dashoffset:-105}}
+    .cursor {animation:click 7s ease-in-out infinite}
+    @keyframes click {
+      0%,30%,80%,100% {transform:translate(34px,24px)}
+      44%,60% {transform:none}
+      48% {transform:translate(-2px,-3px)}
+    }
+    .ring {transform-origin:504px 154px;opacity:0;animation:ring 7s ease-out infinite}
+    @keyframes ring {
+      0%,47% {transform:scale(.5);opacity:0}
+      49% {opacity:.9}
+      62%,100% {transform:scale(1.5);opacity:0}
+    }
+    .give {animation:give 7s ease-in-out infinite}
+    @keyframes give {0%,58%,100% {transform:scaleY(.72)} 76% {transform:none}}
+    .weight {animation:drop 7s ease-in-out infinite}
+    @keyframes drop {0%,58%,100% {transform:translateY(-16.8px)} 76% {transform:none}}
     @media (max-width:600px) {
       .detail {display:none}
-      .stage text {font-size:30px}
-      .output text {font-size:29px}
+      .step {transform:translateY(14px)}
+      .step text {font-size:35px;letter-spacing:-1.2px}
     }"""
-    branches = []
-    for y, label, color, icon in [
-        (56, "Publish new feed", "#262725", "M-9 0l6 6 12-13"),
-        (152, "Keep last feed", "#d63c1b", "M-9 1a9 9 0 1 1 3 6M-9-7v8h8"),
-    ]:
-        path = f"M490 104H535Q555 104 555 {104+(y-104)//2}T579 {y}H626"
-        delay = " fallback" if y > 104 else ""
-        branches.append(f"""
-        <path d="{path}" stroke="{color}" stroke-opacity=".45" stroke-width="2" fill="none"/>
-        <path class="packet{delay}" d="{path}" stroke="{color}" stroke-width="4" fill="none"/>
-        <rect x="626" y="{y-32}" width="307" height="64" rx="14" fill="{color}" fill-opacity=".065" stroke="{color}" stroke-opacity=".5"/>
-        <g transform="translate(657 {y})" stroke="{color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="{icon}"/>
-        </g>
-        <g class="output">{text(684,y+9,label,25,INK,600,-.5)}</g>""")
-    return svg(960, 208, "High Signal checks each refresh before publishing. A failed check keeps the previous feed.", f"""
-      <path d="M198 104H298m-10-9 10 9-10 9" stroke="{MUTED}" stroke-width="2.5" fill="none"/>
-      <g fill="none" stroke="{ACCENT}" stroke-width="3" stroke-linecap="round">
-        <circle cx="110" cy="68" r="22"/>
-        <path d="M110 55v14l10 6"/>
-        <path d="M371 67h12l7-15 10 33 8-18h16"/>
-      </g>
-      <g class="stage">
-        {text(110,132,'Fetch',27,INK,700,-.6,anchor='middle')}
-        {text(397,132,'Validate',27,INK,700,-.6,anchor='middle')}
-      </g>
-      <g class="detail">
-        {text(110,164,'Hourly job',19,MUTED,anchor='middle')}
-        {text(397,164,'Source coverage',19,MUTED,anchor='middle')}
-      </g>
-      {''.join(branches)}""", css)
+    steps = [(160, "Find the friction", "A problem worth a bet"),
+             (480, "Make it clickable", "A prototype, not a deck"),
+             (800, "Try to break it", "See what happens when it fails")]
+    labels = "".join(f"""
+      <g class="step">{text(x,264,title,27,INK,700,-.7,anchor='middle')}</g>
+      <g class="detail">{text(x,295,detail,18,MUTED,anchor='middle')}</g>""" for x, title, detail in steps)
+    return svg(960, 324, "How I work: find the friction, make it clickable, try to break it.",
+               workflow() + labels, css)
 
 
 def stats(data):
@@ -339,7 +332,7 @@ def replace_section(text, name, body):
 
 def main():
     write(ASSETS / "header.svg", header())
-    write(ASSETS / "pipeline.svg", pipeline())
+    write(ASSETS / "how-i-work.svg", how_i_work())
     write(ASSETS / "footer.svg", footer())
     for i, p in enumerate(PROFILE["projects"], 1):
         write(ASSETS / "cards" / f"{p['slug']}.svg", card(p, i))

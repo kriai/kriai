@@ -24,15 +24,11 @@
 </p>
 <!-- skills:end -->
 
-### Inside High Signal
-
-A quiet news day and a broken scraper can look identical. I built [High Signal](https://high-signal-dashboard.krishayd.workers.dev) to keep the last good feed when a refresh finds no stories or reaches fewer than half its sources.
+### How I work
 
 <p align="center">
-  <picture><img src="assets/pipeline.svg" width="100%" alt="An hourly job fetches stories and checks source coverage. It publishes the new feed if the checks pass and keeps the previous feed if they fail."/></picture>
+  <picture><img src="assets/how-i-work.svg" width="100%" alt="Find the friction: a problem worth a bet. Make it clickable: a prototype, not a deck. Try to break it: see what happens when it fails."/></picture>
 </p>
-
-[Publishing check](https://github.com/kriai/high-signal-dashboard/blob/7e1c87838b8fd4fc036fc5a16ea965e8afeb8091/pipeline.py#L445-L455) · [Outage test](https://github.com/kriai/high-signal-dashboard/blob/7e1c87838b8fd4fc036fc5a16ea965e8afeb8091/tests/test_pipeline.py#L75-L85)
 
 ### On GitHub
 
