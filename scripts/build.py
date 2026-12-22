@@ -8,12 +8,13 @@ import json
 import os
 import re
 import urllib.request
+from base64 import b64encode
 from datetime import datetime, timezone
 from pathlib import Path
 from textwrap import wrap
 from xml.sax.saxutils import escape, quoteattr
 
-from illustrations import INK, PAPER, RED, MUTED, RULE, plate, portrait, workflow
+from illustrations import HATCH, INK, PAPER, RED, MUTED, RULE, plate, portrait, signal, tasks, thread, workflow
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -23,8 +24,14 @@ ACCENT = "#b73116"
 BG = PAPER
 LINE = RULE
 
-BASE_CSS = """
+# Bricolage Grotesque ExtraBold, cut down to basic Latin (licence in assets/fonts).
+# Images on GitHub can't load other files, so each one carries the font itself.
+DISPLAY = b64encode((ASSETS / "fonts" / "bricolage-display.woff2").read_bytes()).decode()
+
+BASE_CSS = f"""
+    @font-face {{font-family:Display;font-weight:800;src:url(data:font/woff2;base64,{DISPLAY}) format('woff2')}}""" + """
     text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif }
+    .display { font-family: Display, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800 }
     .mono { font-family: SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace }
     .orbit {animation:expand 5s ease-in-out infinite}
     @keyframes expand {0%,100% {transform:scale(.84);opacity:.8} 50% {transform:scale(1.32);opacity:.22}}
@@ -33,12 +40,35 @@ BASE_CSS = """
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }"""
 
 
+# Panels share one clock, so the pulse appears to travel down the whole page.
+PANELS = 12
+CYCLE = 18
+
+
+def run_css(order):
+    return f"""
+    .run {{animation:run {CYCLE}s {order*CYCLE/PANELS:g}s linear infinite backwards}}
+    @keyframes run {{0% {{stroke-dashoffset:5}} {100/PANELS:.2f}%,100% {{stroke-dashoffset:-105}}}}"""
+
+
+# Swapping paper and ink gives the dark panels without a second set of drawings.
+NEGATIVE = {INK: PAPER, PAPER: INK, MUTED: "#aaa9a2", RULE: "#454643", "#454643": "#cfcec7",
+            ACCENT: RED, "#acaca8": "#62635f", "#aeada7": "#62635f"}
+
+
+DARK = {1, 3, 4}  # the lead panel, then a checkerboard in the grid below it
+
+
+def negative(markup):
+    return re.sub("|".join(NEGATIVE), lambda m: NEGATIVE[m[0]], markup)
+
+
 def write(path, svg):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(re.sub(r"\n\s*\n", "\n", svg.strip()) + "\n")
 
 
-def svg(w, h, title, body, css="", radius=18, padding=0):
+def svg(w, h, title, body, css="", radius=12, padding=0):
     view = f"{-padding} {-padding} {w+2*padding} {h+2*padding}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w+2*padding}" height="{h+2*padding}" viewBox="{view}" role="img" aria-label={quoteattr(title)}>
   <title>{escape(title)}</title>
@@ -59,64 +89,44 @@ def text(x, y, label, size, color=INK, weight=400, spacing=0, mono=False, anchor
             f'letter-spacing="{spacing}" text-anchor="{anchor}" fill="{color}">{escape(str(label))}</text>')
 
 
-def building(words):
-    """Cycle complete phrases. Static renderers show just the first one."""
-    if not words:
-        return "", ""
-    start = text(63, 400, "BUILDING", 17, ACCENT, 600, 2, True)
-    start += f'<path d="M173 384v18" stroke="{MUTED}" opacity=".55"/>'
-    labels = [text(192, 401, word, 21, INK, 500) for word in words]
-    if len(labels) == 1:
-        return start + labels[0], ""
-    duration = 4 * len(words)
-    frames = f"""
-    @keyframes rotateWord {{
-      0%, {100*3.4/duration:.3f}% {{opacity:1}}
-      {100*3.9/duration:.3f}%, {100*(duration-.1)/duration:.3f}% {{opacity:0}}
-      100% {{opacity:1}}
-    }}"""
-    groups = ''.join(f'<g opacity="{int(i==0)}" style="animation:rotateWord {duration}s {-duration+4*i}s infinite">{word}</g>'
-                     for i, word in enumerate(labels))
-    return start + groups, frames
+def display(x, y, label, size, spacing=-.3, anchor="start"):
+    return (f'<text x="{x}" y="{y}" class="display" font-size="{size}" letter-spacing="{spacing}" '
+            f'text-anchor="{anchor}" fill="{INK}">{escape(str(label))}</text>')
 
 
 def header():
+    """The red dot is the dot on the i. The thread runs from it into the eye."""
     p = PROFILE
-    label = f'{p["name"]}, {p["role"]}. {p["headline"]}'
-    ticker, frames = building(p["building"])
-    css = frames + """
+    # dot_x is the middle of the i at this type size, so it only fits "Krish".
+    dot_x, eye_x, y = 362, 776, 183
+    css = """
     .wake {animation:curl 14s ease-in-out infinite;transform-origin:930px 225px}
     @keyframes curl {50% {transform:skewY(-7deg) scaleY(1.09)}}
     .current {animation:flow 10s linear infinite}
     @keyframes flow {to {stroke-dashoffset:-470}}
     @media (max-width:600px) {
-      .extra {display:none}
-      .role {transform:translate(-112px,5px)}
-      .role text {font-size:33px}
-      .name {transform:translateY(21px)}
-      .name text {font-size:165px}
-      .headline {transform:translate(-10px,-21px) scale(1.22)}
+      .handle {display:none}
+      .role {transform:translate(-386px,14px)}
+      .role text {font-size:36px}
+      .headline text {font-size:58px}
     }"""
-    return svg(1200, 460, label, f"""
-    {portrait()}
-    <path fill="{RED}" d="M64 56h8v10l10-10h10L79 69l13 13H81l-9-10v10h-8Z"/>
-    <g class="extra">
-      {text(106,76,'@'+p['handle'],20,INK,500,0,True)}
-      <path d="M202 59l-7 20" stroke="{MUTED}" stroke-width="2"/>
-      {ticker}
+    return svg(1200, 558, f'{p["name"]}, {p["role"]}. {p["headline"]}', f"""
+    <g transform="translate({eye_x} {y}) scale(1.25) translate(-741 -183)">{portrait()}</g>
+    {display(30, 416, p["name"].replace("i", "ı"), 372, -9)}
+    {thread(f"M{dot_x} {y}H{eye_x}C912 183 950 282 1081 249S1172 160 1200 140", 3.6)}
+    <circle cx="{eye_x}" cy="{y}" r="5.5" fill="{RED}"/>
+    <g transform="translate({dot_x} {y})">
+      <circle class="orbit" r="47" stroke="{RED}" stroke-width="1.6" fill="none"/>
+      <circle class="pulse" r="33" fill="{RED}"/>
     </g>
-    <g class="role">{text(220,76,p['role'],20,INK,500)}</g>
-    <g class="name">{text(52,231,p['name'],165,INK,700,-7)}</g>
-    <g class="headline">
-      {''.join(text(62,286+44*i,line,39,INK,500,-1.2) for i,line in enumerate(wrap(p['headline'],21)))}
-    </g>""", css, 14)
+    <g class="handle">{text(46,50,'@'+p['handle'],19,INK,500,0,True)}</g>
+    <g class="role">{text(432,50,p['role'],19,INK,500)}</g>
+    <g class="headline">{display(44,500,p['headline'],47,-.8)}</g>""", css + run_css(0), 14)
 
 
 CARD_CSS = """
     .strand {animation:undulate 8s ease-in-out infinite;transform-origin:288px 35px}
     @keyframes undulate {50% {transform:skewX(6deg) scaleY(.94)}}
-    .trace {animation:travel 8s ease-in-out infinite}
-    @keyframes travel {0% {stroke-dashoffset:26} 35%,100% {stroke-dashoffset:-293}}
     .returns {animation:track 8s ease-in-out infinite}
     @keyframes track {0%,100% {stroke-dashoffset:-12} 50% {stroke-dashoffset:-82}}
     .proof {animation:verify 7s ease-in-out infinite}
@@ -137,16 +147,58 @@ def card_label(p):
     return f'{p["title"]} ({STATUS[p["status"]].lower()}). {p["description"]}'
 
 
+def private_label(x, y):
+    return f"""
+        <g transform="translate({x-89} {y-6})" stroke="{MUTED}" fill="none" stroke-width="1.7">
+          <rect x="-7" y="-2" width="14" height="11" rx="2"/>
+          <path d="M-4-2v-4a4 4 0 0 1 8 0v4"/>
+        </g>
+        {text(x,y,"PRIVATE",15,MUTED,500,1,True,"end")}"""
+
+
+def wide_label(p, index):
+    return f"""
+    {text(38,48,f'{index:02}',18,ACCENT,600,1,True)}
+    <path d="M73 32l-6 19" stroke="{MUTED}" stroke-width="1.7"/>
+    {text(85,48,p['category'].upper(),17,INK,500,1,True)}"""
+
+
+def lead_card(p, index):
+    """First project as a full-width poster."""
+    copy = ''.join(text(622, 436+i*28, line, 22, "#454643") for i, line in enumerate(wrap(p["description"], 27)))
+    return svg(960, 566, card_label(p), f"""
+    <g transform="translate(0 6) scale(2)">{signal()}</g>
+    <path d="M0 352H960V566H0Z" fill="{PAPER}"/>
+    {wide_label(p, index)}
+    {display(34,478,p["title"],132,-3)}
+    {copy}
+    <path d="M38 516H922" stroke="{LINE}"/>
+    {text(38,545,' · '.join(p['tags']),16,MUTED,400,0,True)}
+    {text(900,545,p["cta"],16,ACCENT,600,0,True,"end")}
+    <path d="M909 545l12-12m-10 0h10v10" stroke="{ACCENT}" stroke-width="2" fill="none"/>""", CARD_CSS + run_css(index))
+
+
+def closing_card(p, index):
+    """Last project at full width, with its art beside the text."""
+    copy = ''.join(text(38, 262+i*26, line, 20, "#454643") for i, line in enumerate(wrap(p["description"], 36)))
+    return svg(960, 316, card_label(p), f"""
+    <defs>{HATCH}</defs>
+    <g transform="translate(330 -12) scale(1.5)">{tasks(left=-220)}</g>
+    {wide_label(p, index)}
+    {display(36,226,p["title"],72,-1.5)}
+    {copy}
+    {private_label(922, 288)}""", CARD_CSS + run_css(index))
+
+
+# Full-width versions for desktop. Smaller screens show the regular card.
+WIDE = {"high-signal": lead_card, "pixeltasks": closing_card}
+
+
 def card(p, index):
     lines = wrap(p["description"], 47)
     bottom = 316 + max(0, len(lines)-2)*24
     if p["status"] == "private":
-        action = f"""
-        <g transform="translate(365 {bottom+24})" stroke="{MUTED}" fill="none" stroke-width="1.7">
-          <rect x="-7" y="-2" width="14" height="11" rx="2"/>
-          <path d="M-4-2v-4a4 4 0 0 1 8 0v4"/>
-        </g>
-        {text(454,bottom+30,"PRIVATE",15,MUTED,500,1,True,"end")}"""
+        action = private_label(454, bottom+30)
     else:
         action = f"""
         <path d="M435 236l17-17m-15 0h15v15" fill="none" stroke="{RED}" stroke-width="2.8"/>
@@ -159,19 +211,17 @@ def card(p, index):
     {text(65,34,p['category'].upper(),14,INK,500,1,True)}
     <path d="M445 28h12m-6-6v12" stroke="{MUTED}"/>
     <path d="M26 {bottom}H454" stroke="{LINE}"/>
-    {text(25,236,p["title"],32,INK,700,-1)}
+    {display(25,236,p["title"],43)}
     {action}
     {copy}
     {text(26,bottom+30,' · '.join(p['tags']),14.5,MUTED,400,0,True)}
-    """, CARD_CSS, radius=12, padding=6)
+    """, CARD_CSS + run_css(index), radius=12, padding=3)
 
 
-def skill_card(skill):
+def skill_card(skill, order):
     css = """
     .fan {animation:fan 7s ease-in-out infinite;transform-origin:98px 124px}
-    @keyframes fan {40%,60% {transform:rotate(24deg)}}
-    .stroke {animation:draw 6s ease-in-out infinite;stroke-dasharray:105 115}
-    @keyframes draw {0%,100% {stroke-dashoffset:95} 40%,60% {stroke-dashoffset:0}}"""
+    @keyframes fan {40%,60% {transform:rotate(24deg)}}"""
     public = skill["status"] == "source"
     action = "view on GitHub" if public else "private for now"
     lines = wrap(skill["description"], 34)
@@ -182,22 +232,23 @@ def skill_card(skill):
         icon = f'<g class="fan">{sheets}</g><rect x="79" y="28" width="36" height="108" fill="{INK}"/><circle cx="97" cy="49" r="13" fill="{RED}"/><circle cx="97" cy="124" r="3" fill="{PAPER}"/>'
     else:
         icon = f"""
-        <text x="29" y="108" fill="{INK}" font-size="89" style="font-family:Georgia,serif;font-style:italic;letter-spacing:-5px">Aa</text>
-        <path class="stroke" d="M30 124Q74 109 130 115" stroke="{RED}" stroke-width="4" fill="none"/>"""
+        <text x="29" y="108" fill="{INK}" font-size="89" style="font-family:Georgia,serif;font-style:italic;letter-spacing:-5px">Aa</text>"""
+    # The thread doubles as the rule between the description and the status.
+    line = ("M0 118H480" if skill["art"] == "swatches" else
+            "M0 118C18 118 22 131 48 126S112 113 150 118H480")
     return svg(480, 168, card_label(skill), f"""
+      {thread(line)}
       {icon}
-      {text(155,44,skill["title"],28,INK,700,-.75)}
+      {display(155,44,skill["title"],34)}
       {copy}
       {text(156,144,action,15,ACCENT if public else MUTED,500,0,True)}
-    """, css, radius=12, padding=6)
+    """, css + run_css(order), radius=12, padding=3)
 
 
 def how_i_work():
     css = """
     .knot {transform-origin:178px 116px;animation:turn 40s linear infinite}
     @keyframes turn {to {transform:rotate(360deg)}}
-    .packet {stroke-dasharray:5 105;animation:travel 7s linear infinite}
-    @keyframes travel {from {stroke-dashoffset:5} to {stroke-dashoffset:-105}}
     .cursor {animation:click 7s ease-in-out infinite}
     @keyframes click {
       0%,30%,80%,100% {transform:translate(34px,24px)}
@@ -217,16 +268,16 @@ def how_i_work():
     @media (max-width:600px) {
       .detail {display:none}
       .step {transform:translateY(14px)}
-      .step text {font-size:35px;letter-spacing:-1.2px}
+      .step text {font-size:42px}
     }"""
     steps = [(160, "Find the friction", "A problem worth a bet"),
              (480, "Make it clickable", "A prototype, not a deck"),
              (800, "Try to break it", "See what happens when it fails")]
     labels = "".join(f"""
-      <g class="step">{text(x,264,title,27,INK,700,-.7,anchor='middle')}</g>
+      <g class="step">{display(x,264,title,34,anchor='middle')}</g>
       <g class="detail">{text(x,295,detail,18,MUTED,anchor='middle')}</g>""" for x, title, detail in steps)
     return svg(960, 324, "How I work: find the friction, make it clickable, try to break it.",
-               workflow() + labels, css)
+               workflow() + labels, css + run_css(9))
 
 
 def stats(data):
@@ -234,36 +285,37 @@ def stats(data):
              (data["languages"], "Languages"), (data["since"], "Building since")]
     label = (f'{data["repos"]} repos, {data["live"]} with a site, {data["languages"]} languages, '
              f'building since {data["since"]}')
-    parts = [f'<path d="M28 15H932" stroke="{LINE}" stroke-dasharray="2 6"/>',
-             f'<path class="index-line" d="M28 15H932" stroke="{RED}" stroke-width="3" stroke-dasharray="42 910"/>']
+    parts = [thread("M0 15H960")]
     for i, (value, name) in enumerate(tiles):
         x = 120 + i*240
         if i:
             parts.append(f'<path d="M{x-120} 28v76" stroke="{LINE}"/>')
-        parts.append(text(x, 69, value, 44, INK, 700, -1.5, anchor="middle"))
+        parts.append(display(x, 71, value, 54, anchor="middle"))
         parts.append(f'<g class="caption">{text(x, 100, name, 18, MUTED, anchor="middle")}</g>')
     css = """
-    .index-line {animation:read 12s ease-in-out infinite}
-    @keyframes read {50% {stroke-dashoffset:-862}}
     @media (max-width:600px) {
       .caption text {font-size:29px;transform:translateY(6px)}
     }"""
-    return svg(960, 132, label, ''.join(parts), css)
+    return negative(svg(960, 132, label, ''.join(parts), css + run_css(10)))
 
 
 def footer():
+    """The thread ends as a question mark whose dot is the one from the header."""
     message = "Every repo here started as a question."
     css = """
-    .axis path {animation:flow 5s linear infinite}
-    @keyframes flow {to {stroke-dashoffset:-36}}
-    @media (max-width:600px) { text {font-size:33px;transform:translateY(6px)} .axis {display:none} }"""
-    return svg(960, 90, message, f"""
-    <g class="axis">
-      <path d="M0 45H228M732 45H960" stroke="{INK}" stroke-width="1" stroke-dasharray="3 6"/>
-      <circle cx="235" cy="45" r="5" fill="{RED}"/>
-      <circle cx="725" cy="45" r="5" fill="{RED}"/>
+    @media (max-width:600px) { .line text {font-size:78px} .line {transform:translateY(4px)} }"""
+    line = "M0 204H610C700 204 716 176 716 112C716 58 752 30 800 30S884 62 884 104C884 158 800 150 800 206"
+    return svg(960, 280, message, f"""
+    <rect width="960" height="280" fill="{RED}"/>
+    {thread(line, 13, PAPER, INK)}
+    <g transform="translate(800 242)">
+      <circle class="orbit" r="24" stroke="{PAPER}" stroke-width="1.6" fill="none"/>
+      <circle class="pulse" r="15" fill="{PAPER}"/>
     </g>
-    {text(480,52,message,19,INK,500,-.4,True,'middle')}""", css)
+    <g class="line">
+      {display(46,96,"Every repo here",68)}
+      {display(46,156,"started as a question",68)}
+    </g>""", css + run_css(11))
 
 
 def cached_stats():
@@ -315,13 +367,17 @@ def recent_markdown(repos):
 
 
 def cards_markdown(items):
-    # GitHub caps each image at the available width. Fixed widths let the
-    # inline images wrap to one per row without shrinking the type by half.
+    # Two cards fill the same width as the header on desktop. Below 1120px each
+    # card takes the full row, which keeps its text readable. The pair plus the
+    # space between them must stay under 100%, or the second card wraps.
     cells = []
     for p in items:
-        img = f'<img src="assets/cards/{p["slug"]}.svg" width="352" alt={quoteattr(card_label(p))}/>'
+        src = f'assets/cards/{p["slug"]}.svg'
+        large, width = (src.replace(".svg", "-wide.svg"), "100%") if p["slug"] in WIDE else (src, "49.6%")
         # GitHub links bare images to their own file; <picture> prevents that.
-        cells.append(f'<a href={quoteattr(p["url"])}>{img}</a>' if p["status"] != "private" else f"<picture>{img}</picture>")
+        cell = (f'<picture><source media="(min-width: 1120px)" srcset="{large}" width="{width}"/>'
+                f'<img src="{src}" width="100%" alt={quoteattr(card_label(p))}/></picture>')
+        cells.append(f'<a href={quoteattr(p["url"])}>{cell}</a>' if p["status"] != "private" else cell)
     return '<p align="center">\n' + "\n".join(cells) + '\n</p>'
 
 
@@ -335,9 +391,12 @@ def main():
     write(ASSETS / "how-i-work.svg", how_i_work())
     write(ASSETS / "footer.svg", footer())
     for i, p in enumerate(PROFILE["projects"], 1):
-        write(ASSETS / "cards" / f"{p['slug']}.svg", card(p, i))
-    for skill in PROFILE["skills"]:
-        write(ASSETS / "cards" / f"{skill['slug']}.svg", skill_card(skill))
+        tone = negative if i in DARK else str
+        write(ASSETS / "cards" / f"{p['slug']}.svg", tone(card(p, i)))
+        if wide := WIDE.get(p["slug"]):
+            write(ASSETS / "cards" / f"{p['slug']}-wide.svg", tone(wide(p, i)))
+    for order, skill in enumerate(PROFILE["skills"], len(PROFILE["projects"]) + 1):
+        write(ASSETS / "cards" / f"{skill['slug']}.svg", skill_card(skill, order))
     if cached := cached_stats():
         write(ASSETS / "stats.svg", stats(cached))
 

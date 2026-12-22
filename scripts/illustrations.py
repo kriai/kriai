@@ -10,6 +10,13 @@ MUTED = "#585955"
 RULE = "#cfcec7"
 
 
+def thread(d, width=2.6, color=RED, pulse=RED):
+    """The line that links every panel. A pulse runs along it in page order."""
+    return (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}"/>'
+            f'<path class="run" d="{d}" pathLength="100" fill="none" stroke="{pulse}" '
+            f'stroke-width="{width+5:.1f}" stroke-dasharray="4 300" stroke-dashoffset="5"/>')
+
+
 def portrait():
     """A face in profile. The scan lines spill out into the margin as a wave."""
     rng = Random(45)
@@ -50,22 +57,16 @@ def portrait():
     </defs>
     <g fill="none" stroke="{INK}" stroke-width="1" opacity=".35">
       <circle cx="879" cy="211" r="220"/>
-      <path d="M561 183H1089M619 74V303" stroke-dasharray="2 6"/>
-      <path d="M610 74h18M610 303h18M561 176v14M1064 391h16m-8-8v16"/>
+      <path d="M760 183H1089" stroke-dasharray="2 6"/>
+      <path d="M1064 391h16m-8-8v16"/>
     </g>
     <g class="wake" fill="none" stroke="{INK}" opacity=".82">{''.join(threads)}</g>
     <g clip-path="url(#profile)">
-      <rect x="682" width="520" height="460" fill="url(#ink)"/>
+      <rect x="682" width="520" height="505" fill="url(#ink)"/>
       <path d="{''.join(lines)}" fill="none" stroke="url(#engraving)" stroke-width="2.6"/>
       <path class="current" d="{''.join(lines[::4])}" fill="none" stroke="{PAPER}" stroke-width="1.8"
             stroke-dasharray="25 445" opacity=".65"/>
-    </g>
-    <g transform="translate(619 183)">
-      <circle class="orbit" r="48" stroke="{RED}" stroke-width="1.6" fill="none"/>
-      <circle class="pulse" r="32" fill="{RED}"/>
-    </g>
-    <path d="M651 183H741" stroke="{RED}" stroke-width="1.7"/>
-    <circle cx="741" cy="183" r="4.5" fill="{RED}"/>"""
+    </g>"""
 
 
 def figure(x, y, height=44, facing=1, walking=False, coat=False):
@@ -98,7 +99,7 @@ def signal():
                  - 40*exp(-((u-2.6)**2)))
             pts.append(f'{x},{y:.1f}')
         if not i:
-            crest = " ".join(pts[27:71])
+            crest = f"M0 {pts[0].split(',')[1]}L" + " ".join(pts)
         traces.append(f'<polyline class="strand" style="animation-delay:-{i*.12:.2f}s" '
                       f'points="{" ".join(pts)}" opacity="{1-.55*t:.2f}"/>')
     return f"""
@@ -110,8 +111,7 @@ def signal():
       <circle r="17" class="orbit" fill="none" stroke="{RED}"/>
       <circle r="8" fill="{RED}"/>
     </g>
-    <polyline class="trace" points="{crest}" fill="none" stroke="{RED}" stroke-width="3"
-              stroke-linecap="round" stroke-dasharray="24 295"/>
+    {thread(crest)}
     <path d="M0 174H140L102 205H0Z" fill="{PAPER}"/>
     <path d="M0 173H144L117 185H0Z" fill="{INK}"/>
     {figure(78,174,56,coat=True)}"""
@@ -133,8 +133,8 @@ def kite():
     return f"""
     <path d="M35 190H435M56 144L319 16" stroke="{MUTED}" stroke-dasharray="3 5"/>
     <g stroke-linejoin="round">{''.join(stairs)}</g>
+    {thread("M0 140.5C30 140.5 45 142 70 141Q205 134 307 22C320 8 345 11 480 11")}
     <g stroke="{RED}" fill="none">
-      <path d="{curve}" stroke-width="2.3"/>
       <path class="returns" d="{curve}" pathLength="100" stroke-width="21"
             stroke-linecap="round" stroke-dasharray=".01 110" stroke-dashoffset="-53"/>
     </g>
@@ -150,8 +150,10 @@ def evidence():
     return f"""
     <path d="M43 181H441" stroke="#aeada7"/>
     <path d="M137 181L312 160 410 181Z" fill="url(#hatch)"/>
+    {thread("M0 11H262C300 11 306 32 306 62")}
     {''.join(pages)}
     <path d="{lines}" stroke="{INK}" stroke-width="2.4" fill="none"/>
+    {thread("M239 119L320 78C362 57 402 118 480 118")}
     <g class="proof">
       <circle cx="305" cy="94" r="46" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>
       <path d="M270 86l55-28m-58 66 78-39m-64 50 58-29" stroke="{INK}" stroke-width="2.5"/>
@@ -169,6 +171,7 @@ def trove():
                       f'transform="rotate({a})" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>')
     return f"""
     <path d="M52 184H430M258 13V187" stroke="{INK}" stroke-width=".8" stroke-dasharray="3 5"/>
+    {thread("M0 118C70 118 110 92 180 100S360 106 480 106")}
     <g transform="translate(257 103) scale(.88)">
       <g class="index">{''.join(frames)}</g>
       <circle r="29" fill="{INK}"/>
@@ -188,18 +191,19 @@ def capture():
     <path d="M132 48C198 91 256-24 323 23V157C254 112 194 226 132 182Z" stroke="{INK}" stroke-width="1.6" fill="{PAPER}"/>
     <path d="{texture} {rows}" fill="none" stroke="{INK}" stroke-width="1.5"/>
     <path d="M104 86V58h28M330 35h30v28M104 146v30h28m198-14h30v-30" stroke="{INK}" stroke-width="2.5" fill="none"/>
+    {thread("M0 106C60 106 104 107.700 144 126c57 26 105-71 168-32C345 114 400 108 480 108")}
     <clipPath id="sheet"><path d="M132 48C198 91 256-24 323 23V157C254 112 194 226 132 182Z"/></clipPath>
     <g clip-path="url(#sheet)">
-      <path class="scan" d="M125 107H330V119H125Z" fill="{RED}" opacity=".25"/>
+      <path class="scan" d="M125 107H330V119H125Z" fill="{INK}" opacity=".16"/>
     </g>
     <g class="scan">
-      <path d="M90 108H372" stroke="{RED}" stroke-width="2.5"/>
-      <path d="M90 102l8 6-8 6ZM372 102l-8 6 8 6Z" fill="{RED}"/>
+      <path d="M90 108H372" stroke="{INK}" stroke-width="2.5"/>
+      <path d="M90 102l8 6-8 6ZM372 102l-8 6 8 6Z" fill="{INK}"/>
     </g>
     {figure(410,173,48,-1,walking=True)}"""
 
 
-def tasks():
+def tasks(left=0):
     def cube(x, y, active=False):
         color = RED if active else INK
         return f"""
@@ -213,6 +217,7 @@ def tasks():
     base = ''.join(cube(x,y) for _,x,y in sorted(cells))
     return f"""
     <path d="M72 138l168-84 168 84M85 105l155 77 155-77" stroke="#acaca8" fill="none" stroke-dasharray="3 4"/>
+    {thread(f"M{left} 108H0C80 108 110 78 180 90S380 118 480 118")}
     {base}
     <path d="M208 36v63m64-63v63" fill="none" stroke="{RED}" stroke-dasharray="3 4"/>
     <g class="stack">{cube(240,34,True)}</g>
@@ -237,17 +242,14 @@ def workflow():
         sag = 60*(1-i/16)**1.25
         pts = ' '.join(f'{x},{y+sag*exp(-((x-800)/46)**2):.1f}' for x in range(676, 925, 4))
         strands.append(f'<polyline class="give" style="transform-origin:0 {y:.1f}px" points="{pts}"/>')
-    thread = (f'M178 116C226 60 262 96 268 140S292 {ground} 330 {ground}H640'
-              f'C660 {ground} 656 202.6 676 202.6H960')
+    line = (f'M0 134C60 134 110 116 178 116C226 60 262 96 268 140S292 {ground} 330 {ground}H640'
+            f'C660 {ground} 656 202.6 676 202.6H960')
     return f"""
-    <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
-      <path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="{INK}" stroke-width="1.1"/>
-    </pattern></defs>
+    <defs>{HATCH}</defs>
     <path d="M36 {ground}H924" stroke="{MUTED}" stroke-dasharray="3 5" opacity=".7"/>
     <g class="knot" fill="none" stroke="{INK}" stroke-width="1.25">{''.join(loops)}</g>
     {figure(62,ground,52)}
-    <path d="{thread}" fill="none" stroke="{RED}" stroke-width="2.4"/>
-    <path class="packet" d="{thread}" pathLength="100" fill="none" stroke="{RED}" stroke-width="6" stroke-linecap="round"/>
+    {thread(line)}
     <circle cx="178" cy="116" r="9" fill="{RED}"/>
     <g stroke="{INK}" stroke-width="1.7" stroke-linejoin="round">
       <path d="M388 48l14-14H586V174L572 188Z" fill="{INK}"/>
@@ -270,12 +272,15 @@ SCENES = {"signal": signal, "kite": kite, "evidence": evidence,
           "trove": trove, "capture": capture, "tasks": tasks}
 
 
+HATCH = f"""<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+        <path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="{INK}" stroke-width="1.1"/>
+      </pattern>"""
+
+
 def plate(kind):
     return f"""
     <defs>
       <clipPath id="art"><path d="M0 0H480V201H0Z"/></clipPath>
-      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
-        <path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="{INK}" stroke-width="1.1"/>
-      </pattern>
+      {HATCH}
     </defs>
     <g clip-path="url(#art)">{SCENES[kind]()}</g>"""

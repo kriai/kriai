@@ -6,12 +6,12 @@
 
 <!-- cards:start -->
 <p align="center">
-<a href="https://high-signal-dashboard.krishayd.workers.dev"><img src="assets/cards/high-signal.svg" width="352" alt="High Signal (live). Collects AI news from my favorite sources and ranks the stories every hour."/></a>
-<picture><img src="assets/cards/kite-dashboard.svg" width="352" alt="Kite Dashboard (private). Shows why I bought each stock alongside how it performed against the market."/></picture>
-<picture><img src="assets/cards/evidence-intelligence.svg" width="352" alt="Evidence Intelligence (private). Checks claims against source documents and traces each finding to the exact paragraph."/></picture>
-<picture><img src="assets/cards/trove.svg" width="352" alt="Trove (private). Finds saved pages from a description, even when I forget the title or URL."/></picture>
-<a href="https://chromewebstore.google.com/detail/hjheejhcljcogddbecincobcahmakkld"><img src="assets/cards/full-page-screenshot.svg" width="352" alt="Full Page Shot (chrome). Capture an entire webpage, mark it up, hide sensitive details and save a PNG or PDF."/></a>
-<picture><img src="assets/cards/pixeltasks.svg" width="352" alt="PixelTasks (private). Turns a Slack command or a pasted list into tasks for my team."/></picture>
+<a href="https://high-signal-dashboard.krishayd.workers.dev"><picture><source media="(min-width: 1120px)" srcset="assets/cards/high-signal-wide.svg" width="100%"/><img src="assets/cards/high-signal.svg" width="100%" alt="High Signal (live). Collects AI news from my favorite sources and ranks the stories every hour."/></picture></a>
+<picture><source media="(min-width: 1120px)" srcset="assets/cards/kite-dashboard.svg" width="49.6%"/><img src="assets/cards/kite-dashboard.svg" width="100%" alt="Kite Dashboard (private). Shows why I bought each stock alongside how it performed against the market."/></picture>
+<picture><source media="(min-width: 1120px)" srcset="assets/cards/evidence-intelligence.svg" width="49.6%"/><img src="assets/cards/evidence-intelligence.svg" width="100%" alt="Evidence Intelligence (private). Checks claims against source documents and traces each finding to the exact paragraph."/></picture>
+<picture><source media="(min-width: 1120px)" srcset="assets/cards/trove.svg" width="49.6%"/><img src="assets/cards/trove.svg" width="100%" alt="Trove (private). Finds saved pages from a description, even when I forget the title or URL."/></picture>
+<a href="https://chromewebstore.google.com/detail/hjheejhcljcogddbecincobcahmakkld"><picture><source media="(min-width: 1120px)" srcset="assets/cards/full-page-screenshot.svg" width="49.6%"/><img src="assets/cards/full-page-screenshot.svg" width="100%" alt="Full Page Shot (chrome). Capture an entire webpage, mark it up, hide sensitive details and save a PNG or PDF."/></picture></a>
+<picture><source media="(min-width: 1120px)" srcset="assets/cards/pixeltasks-wide.svg" width="100%"/><img src="assets/cards/pixeltasks.svg" width="100%" alt="PixelTasks (private). Turns a Slack command or a pasted list into tasks for my team."/></picture>
 </p>
 <!-- cards:end -->
 
@@ -19,8 +19,8 @@
 
 <!-- skills:start -->
 <p align="center">
-<picture><img src="assets/cards/design-skill.svg" width="352" alt="Design Skill (private). My picks for UI and motion libraries, reviewed weekly."/></picture>
-<a href="https://github.com/kriai/realtone"><img src="assets/cards/realtone.svg" width="352" alt="realtone (open source). Edits out 50 common AI writing habits, then reviews the rewrite."/></a>
+<picture><source media="(min-width: 1120px)" srcset="assets/cards/design-skill.svg" width="49.6%"/><img src="assets/cards/design-skill.svg" width="100%" alt="Design Skill (private). My picks for UI and motion libraries, reviewed weekly."/></picture>
+<a href="https://github.com/kriai/realtone"><picture><source media="(min-width: 1120px)" srcset="assets/cards/realtone.svg" width="49.6%"/><img src="assets/cards/realtone.svg" width="100%" alt="realtone (open source). Edits out 50 common AI writing habits, then reviews the rewrite."/></picture></a>
 </p>
 <!-- skills:end -->
 

@@ -3,13 +3,6 @@
   "handle": "kriai",
   "role": "AI Product Strategist",
   "headline": "I turn AI bets into working prototypes.",
-  "building": [
-    "Claude Code skills",
-    "document review tools",
-    "personal finance dashboards",
-    "AI news feeds",
-    "Chrome extensions"
-  ],
   "activity_repos": ["high-signal-dashboard", "realtone", "coa-intelligence-platform", "claude-commander"],
   "skills": [
     {
