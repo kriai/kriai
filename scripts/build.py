@@ -327,7 +327,8 @@ def cards_markdown(items):
     cells = []
     for p in items:
         img = f'<img src="assets/cards/{p["slug"]}.svg" width="352" alt={quoteattr(card_label(p))}/>'
-        cells.append(f'<a href={quoteattr(p["url"])}>{img}</a>' if p["status"] != "private" else img)
+        # GitHub links bare images to their own file; <picture> prevents that.
+        cells.append(f'<a href={quoteattr(p["url"])}>{img}</a>' if p["status"] != "private" else f"<picture>{img}</picture>")
     return '<p align="center">\n' + "\n".join(cells) + '\n</p>'
 
 
