@@ -39,7 +39,7 @@ A quiet news day and a broken scraper can look identical. I built [High Signal](
 <p align="center">
   <picture><img src="assets/stats.svg" width="100%" alt="GitHub stats"/></picture>
   <br/>
-  <sub>Stats updated <!-- updated -->21 Dec 2026<!-- /updated --></sub>
+  <sub>Stats updated <!-- updated -->22 Dec 2026<!-- /updated --></sub>
 </p>
 
 <!-- recent:start -->
