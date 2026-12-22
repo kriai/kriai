@@ -25,7 +25,7 @@
     {
       "slug": "high-signal",
       "title": "High Signal",
-      "description": "Collects AI news from my favorite sources and ranks the stories every hour.",
+      "description": "Ranks AI news every hour from niche sources that often get to a story first.",
       "tags": ["Python", "Cloudflare D1", "Actions"],
       "status": "live",
       "art": "signal",
@@ -35,8 +35,8 @@
     },
     {
       "slug": "kite-dashboard",
-      "title": "Kite Dashboard",
-      "description": "Shows why I bought each stock alongside how it performed against the market.",
+      "title": "Equity Dashboard",
+      "description": "Tracks my portfolio and researches a stock I pick, down to the growth its price assumes.",
       "tags": ["TypeScript", "SQLite"],
       "status": "private",
       "art": "kite",
@@ -45,7 +45,7 @@
     {
       "slug": "evidence-intelligence",
       "title": "Evidence Intelligence",
-      "description": "Checks claims against source documents and traces each finding to the exact paragraph.",
+      "description": "Finds the exact rule behind each compliance claim and flags old documents when it changes.",
       "tags": ["Python", "NLP"],
       "status": "private",
       "art": "evidence",
