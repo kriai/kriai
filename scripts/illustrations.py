@@ -3,6 +3,8 @@
 from math import cos, exp, pi, sin
 from random import Random
 
+from motion import CYCLE, IN, OUT, bounce, lit, react, rider
+
 INK = "#191a19"
 PAPER = "#f6f5ef"
 RED = "#f44623"
@@ -10,11 +12,9 @@ MUTED = "#585955"
 RULE = "#cfcec7"
 
 
-def thread(d, width=2.6, color=RED, pulse=RED):
-    """The line that links every panel. A pulse runs along it in page order."""
-    return (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}"/>'
-            f'<path class="run" d="{d}" pathLength="100" fill="none" stroke="{pulse}" '
-            f'stroke-width="{width+5:.1f}" stroke-dasharray="4 300" stroke-dashoffset="5"/>')
+def thread(d, width=2.6, color=RED):
+    """The line that links every panel. The block rides along it."""
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}"/>'
 
 
 def portrait():
@@ -86,6 +86,14 @@ def figure(x, y, height=44, facing=1, walking=False, coat=False):
     </g>"""
 
 
+def ring(name, x, y, at, radius):
+    """A ripple where the block lands."""
+    circle = f'<circle cx="{x}" cy="{y}" r="{radius}" fill="none" stroke="{RED}" stroke-width="1.6"/>'
+    return react(name, [(0, "transform:scale(.4);opacity:0"), (at, "transform:scale(.4);opacity:0"),
+                        (at+.05, "transform:scale(.5);opacity:1"), (at+.8, "transform:scale(2.2);opacity:0"),
+                        (CYCLE, "transform:scale(2.2);opacity:0")], circle, (x, y), "ease-out", "opacity:0")
+
+
 def signal():
     # Delayed traces resolve to one crest under the red marker.
     traces = []
@@ -106,15 +114,13 @@ def signal():
     <defs><linearGradient id="fade"><stop stop-color="{PAPER}"/>
       <stop offset=".21" stop-color="{INK}"/><stop offset="1" stop-color="{INK}"/></linearGradient></defs>
     <g stroke="url(#fade)" fill="none" stroke-width="1.25">{''.join(traces)}</g>
-    <path d="M288 35V183" stroke="{RED}" stroke-dasharray="2 4"/>
-    <g transform="translate(288 35)">
-      <circle r="17" class="orbit" fill="none" stroke="{RED}"/>
-      <circle r="8" fill="{RED}"/>
-    </g>
+    {lit("drop", 1.3, f'<path d="M288 35V183" stroke="{RED}" stroke-dasharray="2 4"/>')}
     {thread(crest)}
+    {ring("peak", 288, 29, 1.75, 15)}
+    {rider("ride", crest, [(0,IN),(1.3,288),(2,288),(3.1,OUT)], 13, [(1.35,1.8,17,360)], park=288)}
     <path d="M0 174H140L102 205H0Z" fill="{PAPER}"/>
     <path d="M0 173H144L117 185H0Z" fill="{INK}"/>
-    {figure(78,174,56,coat=True)}"""
+    {bounce("cheer", .35, figure(78,174,56,coat=True))}"""
 
 
 def kite():
@@ -126,41 +132,62 @@ def kite():
         <g transform="translate({x} {y})" stroke="{INK}" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="{PAPER}"/>
           <path d="M0 0h26V{190-y}H0Z" fill="{INK}"/>
+          {lit(f"step{i}", .45+.15*i, f'<path d="M0 0h26V{190-y}H0Z" fill="{RED}"/>', .5, "opacity:0")}
           <path d="M26 0l34-16V{174-y}L26 {190-y}Z" fill="{PAPER}"/>
           <path d="M26 0l34-16V{174-y}L26 {190-y}Z" fill="url(#hatch)"/>
         </g>""")
-    curve = "M70 141Q205 134 307 22"
+    # What the price assumes, less what growth has delivered.
+    rungs = []
+    for i in range(1, 10):
+        t = i/10
+        x = 70*(1-t)**2 + 410*t*(1-t) + 307*t*t
+        y = 141*(1-t)**2 + 268*t*(1-t) + 22*t*t
+        rungs.append(f"M{x:.1f} {y:.1f}V{144-(x-56)*128/263:.1f}")
+    gap = (f'<path d="M70 141Q205 134 307 22L70 137Z" fill="{RED}" opacity=".2"/>'
+           f'<path d="{"".join(rungs)}" stroke="{RED}" stroke-width="2"/>')
+    curve = "M0 140.5C30 140.5 45 142 70 141Q205 134 307 22C320 8 345 11 480 11"
     return f"""
-    <path d="M35 190H435M56 144L319 16" stroke="{MUTED}" stroke-dasharray="3 5"/>
+    <path d="M35 190H435" stroke="{MUTED}" stroke-dasharray="3 5"/>
+    {lit("gap", 1.5, gap, 5)}
+    <path d="M56 144L319 16" stroke="{INK}" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text transform="translate(140 91) rotate(-26)" font-size="15" fill="{MUTED}">priced in</text>
     <g stroke-linejoin="round">{''.join(stairs)}</g>
-    {thread("M0 140.5C30 140.5 45 142 70 141Q205 134 307 22C320 8 345 11 480 11")}
-    <g stroke="{RED}" fill="none">
-      <path class="returns" d="{curve}" pathLength="100" stroke-width="21"
-            stroke-linecap="round" stroke-dasharray=".01 110" stroke-dashoffset="-53"/>
-    </g>
-    {figure(348,68,48,-1)}"""
+    {thread(curve)}
+    {rider("ride", curve, [(0,IN),(1.7,300),(2.6,OUT)], 18, [(.5,.95,16,90),(1,1.5,16,90)], sit=False, park=205)}
+    {bounce("cheer", 1.85, figure(348,68,48,-1))}"""
 
 
 def evidence():
     pages = []
     for i in range(4):
         x = 137+i*30
-        pages.append(f'<path d="M{x} 76l91-46v105l-91 45Z" fill="{PAPER}" stroke="{INK}" stroke-width="1.7"/>')
+        sheet = f'<path d="M{x} 76l91-46v105l-91 45Z" fill="%s" stroke="{INK}" stroke-width="1.7"/>'
+        page = sheet % PAPER
+        if i == 1:
+            flat, up = "transform:none", "transform:translateY(-13px)"
+            page = react("flag", [(0,flat),(1.75,flat),(1.95,"transform:translateY(-17px)"),(2.1,up),(6.5,up),(7.2,flat),(CYCLE,flat)],
+                         page + lit("outdated", 1.75, sheet % RED, 4.2), still=up)
+        pages.append(page)
     lines = ''.join(f'M239 {79+i*8}l{w} {-w/2}' for i,w in enumerate([40,66,65,60,68,52,64,64,44,62,38]))
+    into = "M0 11H262C300 11 306 32 306 62"
+    out = "M239 119L320 78C362 57 402 118 480 118"
+    shift = "transform:translate(-34px,12px)"
     return f"""
     <path d="M43 181H441" stroke="#aeada7"/>
     <path d="M137 181L312 160 410 181Z" fill="url(#hatch)"/>
-    {thread("M0 11H262C300 11 306 32 306 62")}
+    {thread(into)}
+    {rider("ride", into, [(0,IN),(.9,306)], 18, sit=False)}
     {''.join(pages)}
     <path d="{lines}" stroke="{INK}" stroke-width="2.4" fill="none"/>
-    {thread("M239 119L320 78C362 57 402 118 480 118")}
-    <g class="proof">
+    {thread(out)}
+    {react("find", [(0,shift),(.8,shift),(1.25,"transform:none"),(CYCLE-1.2,"transform:none"),(CYCLE,shift)], f'''
       <circle cx="305" cy="94" r="46" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>
       <path d="M270 86l55-28m-58 66 78-39m-64 50 58-29" stroke="{INK}" stroke-width="2.5"/>
-      <path d="M263 100l74-37 6 14-75 37Z" fill="{RED}"/>
-      <path d="M337 127l42 44" stroke="{INK}" stroke-width="7"/>
-    </g>
-    {figure(101,181,57)}"""
+      <path d="M263 100l74-37 6 14-75 37Z" fill="{INK}"/>
+      {lit("match", 1.25, f'<path d="M263 100l74-37 6 14-75 37Z" fill="{RED}"/>', 4)}
+      <path d="M337 127l42 44" stroke="{INK}" stroke-width="7"/>''')}
+    {rider("leave", out, [(1.6,345),(2.6,OUT)], 18, sit=False)}
+    {bounce("cheer", 1.35, figure(101,181,57))}"""
 
 
 def trove():
@@ -169,62 +196,100 @@ def trove():
         a = i*12
         frames.append(f'<rect x="26" y="-39" width="66" height="87" rx="2" '
                       f'transform="rotate({a})" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>')
+    line = "M0 118C70 118 110 92 180 100S360 106 480 106"
+    away = "transform:translateX(-90px) scale(.5)"
+    sucked = "transform:translate(166px,38px) scale(.1);opacity:0"
     return f"""
     <path d="M52 184H430M258 13V187" stroke="{INK}" stroke-width=".8" stroke-dasharray="3 5"/>
-    {thread("M0 118C70 118 110 92 180 100S360 106 480 106")}
+    {thread(line)}
+    {rider("ride", line, [(0,IN),(.9,250),(1.6,250),(2.6,OUT)], sit=False)}
+    {react("recall", [(0,"transform:none"),(.45,"transform:none"),(.95,sucked),(8.6,sucked),(8.61,"transform:translateY(6px);opacity:0"),(9.1,"transform:none;opacity:1"),(CYCLE,"transform:none")], f'''
+      <g font-size="17" fill="{MUTED}" font-style="italic"><text x="26" y="52">that long read</text><text x="40" y="74">about tea…?</text></g>''', (90,64), ease="ease-in")}
     <g transform="translate(257 103) scale(.88)">
-      <g class="index">{''.join(frames)}</g>
-      <circle r="29" fill="{INK}"/>
-      <g class="bookmark">
-        <path d="M38-41h67v88H38Z" fill="{RED}"/>
-        <path d="M74-41h17v34l-8.5-7L74-7Z" fill="{PAPER}"/>
-      </g>
+      {react("sort", [(0,"transform:none"),(.6,"transform:none"),(1.7,"transform:rotate(360deg)"),(CYCLE,"transform:rotate(360deg)")], ''.join(frames))}
+      <circle r="24" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/><circle r="6" fill="{INK}"/>
+      {react("pull", [(0,away+";opacity:0"),(1.1,away+";opacity:0"),(1.2,away+";opacity:1"),(1.6,"transform:translateX(8px)"),(1.75,"transform:none;opacity:1"),(7.5,"transform:none;opacity:1"),(8.3,away+";opacity:0"),(CYCLE,away+";opacity:0")], f'''
+        <path d="M72-46h72v94H72Z" fill="{RED}"/>
+        <path d="M120-46h14v30l-7-6-7 6Z" fill="{PAPER}"/>
+        <path d="M82-32h26M82-20h26M82-4h52M82 8h52M82 20h52M82 32h32" stroke="{PAPER}" stroke-width="3"/>''', (108,0))}
     </g>
-    {figure(134,184,50,walking=True)}"""
+    {bounce("cheer", 1.5, figure(134,184,50,walking=True))}"""
 
 
 def capture():
-    texture = ''.join(f'M144 {65+i*5}c57 26 105-71 168-32' for i in range(3))
-    rows = ''.join(f'M144 {90+i*6}c57 26 105-71 168-32' for i in range(12))
+    """A page far taller than its browser window. The block redacts one line."""
+    line = "M0 106H400C430 106 450 108 480 108"
+    corners = '<path d="M160 28V6h22M298 6h22v22M160 166v22h22m116 0h22v-22" stroke="%s" stroke-width="2.6" fill="none"/>'
+    tight = "transform:scale(.94)"
+    top, bottom = "transform:none", "transform:translateY(104px)"
+    page = f"""
+      <path d="M180 14H300V180H180Z" fill="{PAPER}" stroke="{INK}" stroke-width="1.7"/>
+      <path d="M190 24h34M270 24h20M190 72h60M190 80h48" stroke="{INK}" stroke-width="3"/>
+      <rect x="190" y="34" width="100" height="28" fill="url(#hatch)" stroke="{INK}" stroke-width="1.2"/>
+      <path d="M190 92h100M190 99h78M190 113h92M190 120h60" stroke="{INK}" stroke-width="2"/>
+      <path d="M190 130h46v26h-46ZM244 130h46v26h-46Z" fill="url(#hatch)" stroke="{INK}" stroke-width="1.2"/>
+      <path d="M190 165h100M190 172h64" stroke="{INK}" stroke-width="2"/>"""
+    window = f"""
+      <path d="M170 10H310V84H170Z" fill="none" stroke="{INK}" stroke-width="2.6"/>
+      <path d="M170 10H310V23H170Z" fill="{INK}"/>
+      <path d="M178 16.5h.1m8 0h.1m8 0h.1" stroke="{PAPER}" stroke-width="4" stroke-linecap="round"/>"""
     return f"""
-    <path d="M138 53C204 96 262-19 329 28V162C260 117 200 231 138 187Z" fill="{INK}"/>
-    <path d="M132 48C198 91 256-24 323 23V157C254 112 194 226 132 182Z" stroke="{INK}" stroke-width="1.6" fill="{PAPER}"/>
-    <path d="{texture} {rows}" fill="none" stroke="{INK}" stroke-width="1.5"/>
-    <path d="M104 86V58h28M330 35h30v28M104 146v30h28m198-14h30v-30" stroke="{INK}" stroke-width="2.5" fill="none"/>
-    {thread("M0 106C60 106 104 107.700 144 126c57 26 105-71 168-32C345 114 400 108 480 108")}
-    <clipPath id="sheet"><path d="M132 48C198 91 256-24 323 23V157C254 112 194 226 132 182Z"/></clipPath>
-    <g clip-path="url(#sheet)">
-      <path class="scan" d="M125 107H330V119H125Z" fill="{INK}" opacity=".16"/>
-    </g>
-    <g class="scan">
-      <path d="M90 108H372" stroke="{INK}" stroke-width="2.5"/>
-      <path d="M90 102l8 6-8 6ZM372 102l-8 6 8 6Z" fill="{INK}"/>
-    </g>
-    {figure(410,173,48,-1,walking=True)}"""
+    <path d="M60 188H420" stroke="{MUTED}" stroke-dasharray="3 5"/>
+    <path d="M300 14l7 6V187H187l-7-7H300Z" fill="{INK}"/>
+    {page}
+    {react("develop", [(0,"transform:none"),(.4,"transform:none"),(1.6,"transform:scaleY(0)"),(8.4,"transform:scaleY(0)"),(9.4,"transform:none"),(CYCLE,"transform:none")],
+           f'<rect x="181" y="15" width="118" height="164" fill="{PAPER}" opacity=".68"/>', (240,179), still="transform:scaleY(0)")}
+    {react("snap", [(0,"transform:none"),(1.65,"transform:none"),(1.8,tight),(2.05,"transform:none"),(CYCLE,"transform:none")], corners % INK + lit("focus", 1.7, corners % RED, 3), (240,97))}
+    {react("view", [(0,top),(.4,top),(1.6,bottom),(8.4,bottom),(9.4,top),(CYCLE,top)], window, still="transform:translateY(52px)")}
+    <path d="M0 106H180M307 106H400C430 106 450 108 480 108" stroke="{RED}" stroke-width="2.6" fill="none"/>
+    {react("redact", [(0,"transform:scaleX(0)"),(.85,"transform:scaleX(0)"),(1.6,"transform:none;opacity:1"),(7.4,"transform:none;opacity:1"),(8.2,"transform:none;opacity:0"),(CYCLE,"transform:scaleX(0);opacity:0")],
+           f'<rect x="190" y="101" width="100" height="10" fill="{RED}"/>', (190,106), "linear")}
+    {rider("ride", line, [(0,IN),(.8,190),(1.65,290),(2.6,OUT)], 20, sit=False, park=360)}
+    {bounce("cheer", 2, figure(376,188,52,-1))}"""
 
 
-def tasks(left=0):
-    def cube(x, y, active=False):
-        color = RED if active else INK
-        return f"""
-        <g transform="translate({x} {y})" stroke="{color}" stroke-width="1.5" stroke-linejoin="round">
-          <path d="M0-16L32 0 0 16-32 0Z" fill="{'#ff7f58' if active else PAPER}"/>
-          <path d="M-32 0L0 16V48L-32 32Z" fill="{color}"/>
-          <path d="M32 0L0 16V48L32 32Z" fill="{PAPER}"/>
-          <path d="M32 0L0 16V48L32 32Z" fill="{color if active else 'url(#hatch)'}" opacity="{.65 if active else 1}"/>
-        </g>"""
-    cells = [(i+j, 240+32*(i-j), 70+16*(i+j)) for i in range(3) for j in range(3)]
-    base = ''.join(cube(x,y) for _,x,y in sorted(cells))
+def tasks(left=0, size=22):
+    """A messy pasted list goes in and tidy tasks come out."""
+    line = f"M{left} 108H0C50 108 80 92 125 92S200 104 240 104S380 118 480 118"
+    ground = 172
+    scrawl = [(102,62,-9,"M0 0q7-6 13 0t13-1 13 2 14-3"), (98,84,7,"M0 0q6 5 12 0t12 1 11-2 9 2"),
+              (104,104,-5,"M0 0q8-5 14 1t14-2 13 1 9-2"), (100,126,10,"M0 0q6-5 11 0t12 0 9-1")]
+    notes = "".join(f'<path d="{d}" transform="translate({x} {y}) rotate({a})"/>' for x, y, a, d in scrawl)
+    tiles = []
+    for i, y in enumerate((26, 74, 122)):
+        at = 1.15 + .28*i
+        sx, sy, a, _ = scrawl[i]
+        start = f"transform:translate({sx-272}px,{sy-y-16}px) rotate({a}deg) scale(.45);opacity:0"
+        width = (58, 44, 52)[i]
+        done = lit(f"done{i}", at+.25, f'<rect x="281" y="{y+10}" width="16" height="16" rx="2" fill="{RED}"/><path d="M285 {y+18}l3 4 6-8" fill="none" stroke="{PAPER}" stroke-width="2.2"/>', 5)
+        card = f"""
+          <path d="M272 {y}h112l7 7v36H279l-7-7Z" fill="{INK}"/>
+          <path d="M272 {y}h112v36H272Z" fill="{PAPER}" stroke="{INK}" stroke-width="1.7"/>
+          <path d="M306 {y+14}h{width}M306 {y+23}h{width*.6:.0f}" stroke="{INK}" stroke-width="2.6"/>
+          <rect x="282" y="{y+11}" width="14" height="14" rx="2" fill="{PAPER}" stroke="{INK}" stroke-width="1.7"/>
+          {done}"""
+        tiles.append(react(f"task{i}", [(0,start),(at-.4,start),(at-.32,start.replace("opacity:0","opacity:1")),
+                                        (at,"transform:translateY(-6px)"),(at+.12,"transform:translateY(3px)"),
+                                        (at+.24,"transform:none;opacity:1"),(8.6,"transform:none;opacity:1"),
+                                        (9.1,"transform:translateX(24px);opacity:0"),(CYCLE,start)], card, (272,y+16)))
+    sheet = f"""
+      <g transform="rotate(-6 125 92)">
+        <path d="M92 40l66-3 5 8-2 48 4 54-70 3-4-9 3-50Z" fill="{INK}"/>
+        <path d="M88 36l64-3 7 9-3 47 4 53-70 4-3-8 4-49Z" fill="{PAPER}" stroke="{INK}" stroke-width="1.7" stroke-linejoin="round"/>
+        <g fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round">{notes}</g>
+      </g>"""
+    slots = "".join(f'<path d="M272 {y}h112v36H272Z" fill="none" stroke="{MUTED}" stroke-dasharray="3 4"/>' for y in (26,74,122))
     return f"""
-    <path d="M72 138l168-84 168 84M85 105l155 77 155-77" stroke="#acaca8" fill="none" stroke-dasharray="3 4"/>
-    {thread(f"M{left} 108H0C80 108 110 78 180 90S380 118 480 118")}
-    {base}
-    <path d="M208 36v63m64-63v63" fill="none" stroke="{RED}" stroke-dasharray="3 4"/>
-    <g class="stack">{cube(240,34,True)}</g>
-    {figure(305,102,58,-1,coat=True)}"""
+    <path d="M60 {ground}H420" stroke="{MUTED}" stroke-dasharray="3 5"/>
+    {thread(line)}
+    {rider("ride", line, [(0,IN),(.75,125),(1.1,125),(1.6,232),(2.6,OUT)], size, [(1.15,1.55,14,180)])}
+    {react("shake", [(0,"transform:none"),(.7,"transform:none"),(.8,"transform:rotate(-5deg)"),(.95,"transform:rotate(4deg)"),(1.1,"transform:rotate(-2deg)"),(1.3,"transform:none"),(CYCLE,"transform:none")], sheet, (125,150))}
+    {slots}
+    {"".join(tiles)}
+    {bounce("cheer", 1.4, figure(216,ground,54,coat=True))}"""
 
 
-def workflow():
+def workflow(size=26):
     """One red thread runs from a tangle, past a prototype, to a load test."""
     ground = 208
     loops = []
@@ -241,16 +306,18 @@ def workflow():
         y = 96+i*6.6
         sag = 60*(1-i/16)**1.25
         pts = ' '.join(f'{x},{y+sag*exp(-((x-800)/46)**2):.1f}' for x in range(676, 925, 4))
-        strands.append(f'<polyline class="give" style="transform-origin:0 {y:.1f}px" points="{pts}"/>')
+        strands.append(f'<polyline class="go give" style="transform-origin:0 {y:.1f}px" points="{pts}"/>')
     line = (f'M0 134C60 134 110 116 178 116C226 60 262 96 268 140S292 {ground} 330 {ground}H640'
             f'C660 {ground} 656 202.6 676 202.6H960')
+    off = "transform:translate(34px,24px)"
     return f"""
     <defs>{HATCH}</defs>
     <path d="M36 {ground}H924" stroke="{MUTED}" stroke-dasharray="3 5" opacity=".7"/>
-    <g class="knot" fill="none" stroke="{INK}" stroke-width="1.25">{''.join(loops)}</g>
-    {figure(62,ground,52)}
+    {react("untangle", [(0,"transform:none"),(.8,"transform:none"),(2,"transform:rotate(150deg)"),(CYCLE,"transform:rotate(360deg)")],
+           f'<g fill="none" stroke="{INK}" stroke-width="1.25">{"".join(loops)}</g>', (178,116))}
+    {bounce("cheer", .35, figure(62,ground,52))}
     {thread(line)}
-    <circle cx="178" cy="116" r="9" fill="{RED}"/>
+    {rider("ride", line, [(0,IN),(1,178),(1.7,178),(2.7,505)], size, [(1.05,1.65,10,360)], sit=False)}
     <g stroke="{INK}" stroke-width="1.7" stroke-linejoin="round">
       <path d="M388 48l14-14H586V174L572 188Z" fill="{INK}"/>
       <rect x="388" y="48" width="184" height="140" fill="{PAPER}"/>
@@ -259,13 +326,16 @@ def workflow():
       <rect x="402" y="84" width="54" height="90" fill="url(#hatch)"/>
       <path d="M470 90h88M470 102h88M470 114h60" stroke-width="2.4"/>
     </g>
-    <rect x="470" y="138" width="70" height="32" rx="4" fill="{RED}"/>
-    <circle class="ring" cx="504" cy="154" r="30" fill="none" stroke="{RED}" stroke-width="2"/>
-    <path class="cursor" d="M512 152v31l8-7 6 13 7-3-6-13h11Z" fill="{INK}" stroke="{PAPER}" stroke-width="2"/>
+    <rect x="470" y="138" width="70" height="32" rx="4" fill="{PAPER}" stroke="{INK}" stroke-width="1.7"/>
+    {lit("press", 3.05, f'<rect x="469" y="137" width="72" height="34" rx="4" fill="{RED}"/>', 4)}
+    {ring("click", 504, 154, 3.05, 24)}
+    {react("point", [(0,off),(2.5,off),(2.95,"transform:none"),(3.05,"transform:translate(-2px,-3px)"),(3.2,"transform:none"),(4,"transform:none"),(4.8,off),(CYCLE,off)],
+           f'<path d="M512 152v31l8-7 6 13 7-3-6-13h11Z" fill="{INK}" stroke="{PAPER}" stroke-width="2"/>')}
     <g fill="none" stroke="{INK}" stroke-width="1.5">{''.join(strands)}</g>
     <path d="M676 90V{ground}M924 90V{ground}" stroke="{INK}" stroke-width="5"/>
-    <circle class="weight" cx="800" cy="121" r="34" fill="{INK}"/>
-    {figure(646,ground,52)}"""
+    <circle class="go weight" cx="800" cy="121" r="34" fill="{INK}"/>
+    {rider("go-on", line, [(3.2,505),(4.2,800),(4.7,800),(5.7,OUT)], size, [(4.2,4.65,22,180)])}
+    {bounce("startle", 4.5, figure(646,ground,52))}"""
 
 
 SCENES = {"signal": signal, "kite": kite, "evidence": evidence,

@@ -31,7 +31,7 @@
       "art": "signal",
       "category": "AI news",
       "url": "https://high-signal-dashboard.krishayd.workers.dev",
-      "cta": "open dashboard"
+      "cta": "Open dashboard"
     },
     {
       "slug": "kite-dashboard",
@@ -69,7 +69,7 @@
       "art": "capture",
       "category": "Chrome",
       "url": "https://chromewebstore.google.com/detail/hjheejhcljcogddbecincobcahmakkld",
-      "cta": "add to chrome"
+      "cta": "Add to Chrome"
     },
     {
       "slug": "pixeltasks",
