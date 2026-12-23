@@ -15,7 +15,7 @@ from textwrap import wrap
 from xml.sax.saxutils import escape, quoteattr
 
 from illustrations import HATCH, INK, PAPER, RED, MUTED, RULE, plate, portrait, ring, signal, tasks, thread, workflow
-from motion import CYCLE, ENTRY, HANDOFF, IN, OUT, bounce, clock, lit, react, rider
+from motion import CYCLE, IN, OUT, bounce, clock, lit, react, rider
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -110,7 +110,7 @@ def header():
     {rider("ride", line, [(.15,dot_x),(1.5,eye_x),(2,eye_x),(3.4,OUT)], 32, [(.2,1,46,180),(1.5,1.95,30,180)], park=640)}
     {react("launch", squash, f'<circle cx="{dot_x}" cy="{y}" r="33" fill="{RED}"/>', (dot_x, y+33))}
     <g class="role">{text(46,50,p['role'],19,MUTED)}</g>
-    <g class="headline">{display(44,500,p['headline'],47,-.8)}</g>""", css + clock() + BIG_BLOCK, 14)
+    <g class="headline">{display(44,500,p['headline'],47,-.8)}</g>""", css + clock("header") + BIG_BLOCK, 14)
 
 
 CARD_CSS = """
@@ -140,7 +140,7 @@ def lead_card(p):
     {display(34,478,p["title"],132,-3)}
     {copy}
     {text(38,530,' · '.join(p['tags']),16,FAINT)}
-    {card_action(p, 922, 530, 17)}""", CARD_CSS + clock())
+    {card_action(p, 922, 530, 17)}""", CARD_CSS + clock(p["slug"]))
 
 
 def closing_card(p):
@@ -152,14 +152,14 @@ def closing_card(p):
     {display(36,116,p["title"],72,-1.5)}
     {copy}
     {text(38,284,' · '.join(p['tags']),16,FAINT)}
-    {card_action(p, 922, 284, 16)}""", CARD_CSS + clock())
+    {card_action(p, 922, 284, 16)}""", CARD_CSS + clock(p["slug"]))
 
 
 # Full-width versions for desktop. Smaller screens show the regular card.
 WIDE = {"high-signal": lead_card, "pixeltasks": closing_card}
 
 
-def card(p, delay):
+def card(p):
     lines = wrap(p["description"], 47)
     foot = 316 + max(0, len(lines)-2)*24 + 20
     copy = ''.join(text(26, 270+i*24, line, 19, MUTED) for i, line in enumerate(lines))
@@ -169,7 +169,7 @@ def card(p, delay):
     {copy}
     {text(26,foot,' · '.join(p['tags']),15,FAINT)}
     {card_action(p, 454, foot, 15)}
-    """, CARD_CSS + clock(delay), radius=12, padding=3)
+    """, CARD_CSS + clock(p["slug"]), radius=12, padding=3)
 
 
 def edited_lines():
@@ -200,7 +200,7 @@ def edited_lines():
     return "".join(out)
 
 
-def skill_card(skill, delay):
+def skill_card(skill):
     public = skill["status"] == "source"
     action = "View on GitHub" if public else "Private for now"
     lines = wrap(skill["description"], 34)
@@ -217,7 +217,7 @@ def skill_card(skill, delay):
     line = ("M0 118H480" if skill["art"] == "swatches" else
             "M0 118C18 118 22 124 48 122S112 115 150 118H480")
     # On the writing card the block slows down to edit.
-    route = [(0,IN),(HANDOFF-.6,OUT)] if skill["art"] == "swatches" else [(0,IN),(.35,30),(1.35,140),(HANDOFF-.4,OUT)]
+    route = [(0,IN),(2,OUT)] if skill["art"] == "swatches" else [(0,IN),(.35,30),(1.35,140),(2.2,OUT)]
     return svg(480, 168, card_label(skill), f"""
       {thread(line)}
       {rider("ride", line, route, 18, sit=False, park=440)}
@@ -225,16 +225,19 @@ def skill_card(skill, delay):
       {display(155,44,skill["title"],34)}
       {copy}
       {text(156,146,action,15,ACCENT if public else FAINT,600 if public else 400)}
-    """, clock(delay), radius=12, padding=3)
+    """, clock(skill["slug"]), radius=12, padding=3)
 
 
 def how_i_work():
+    # The block jumps under the net and throws the weight up.
+    def jolt(name, up, down, again):
+        frames = [(0, "none"), (4.4, "none"), (4.65, up), (4.95, down), (5.2, again), (5.5, "none"), (CYCLE, "none")]
+        return f"    @keyframes {name} {{" + "".join(f"{t/CYCLE*100:.4g}% {{transform:{v}}}" for t, v in frames) + "}\n"
+
     css = """
     .give {animation-name:give}
     .weight {animation-name:drop}
-    @keyframes give {0%,44%,55%,100% {transform:none} 46.5% {transform:scaleY(.3)} 49.5% {transform:scaleY(1.12)} 52% {transform:scaleY(.8)}}
-    @keyframes drop {0%,44%,55%,100% {transform:none} 46.5% {transform:translateY(-42px)} 49.5% {transform:translateY(7px)} 52% {transform:translateY(-10px)}}
-    @media (max-width:600px) {
+""" + jolt("give", "scaleY(.3)", "scaleY(1.12)", "scaleY(.8)") + jolt("drop", "translateY(-42px)", "translateY(7px)", "translateY(-10px)") + """    @media (max-width:600px) {
       .detail {display:none}
       .step {transform:translateY(14px)}
       .step text {font-size:42px}
@@ -246,7 +249,7 @@ def how_i_work():
       <g class="step">{display(x,264,title,32,anchor='middle')}</g>
       <g class="detail">{text(x,294,detail,17,FAINT,anchor='middle')}</g>""" for x, title, detail in steps)
     return svg(960, 324, "How I work: find the friction, make it clickable, try to break it.",
-               workflow() + labels, css + clock() + BIG_BLOCK)
+               workflow() + labels, css + clock("how-i-work") + BIG_BLOCK)
 
 
 def stats(data):
@@ -264,7 +267,7 @@ def stats(data):
     @media (max-width:600px) {
       .caption text {font-size:29px;transform:translateY(8px)}
     }"""
-    return svg(960, 136, label, ''.join(parts), css + clock() + BIG_BLOCK)
+    return svg(960, 136, label, ''.join(parts), css + clock("stats") + BIG_BLOCK)
 
 
 def footer():
@@ -286,7 +289,7 @@ def footer():
     <g class="line">
       {display(46,96,"Every repo here",68)}
       {display(46,156,"started as a question",68)}
-    </g>""", css + clock() + BIG_BLOCK)
+    </g>""", css + clock("footer") + BIG_BLOCK)
 
 
 def cached_stats():
@@ -361,15 +364,13 @@ def main():
     write(ASSETS / "header.svg", header())
     write(ASSETS / "how-i-work.svg", how_i_work())
     write(ASSETS / "footer.svg", footer())
-    halves = [p for p in PROFILE["projects"] if p["slug"] not in WIDE]
     for i, p in enumerate(PROFILE["projects"], 1):
         tone = negative if i in DARK else str
-        right = p in halves and halves.index(p) % 2
-        write(ASSETS / "cards" / f"{p['slug']}.svg", tone(card(p, ENTRY + right*HANDOFF)))
+        write(ASSETS / "cards" / f"{p['slug']}.svg", tone(card(p)))
         if wide := WIDE.get(p["slug"]):
             write(ASSETS / "cards" / f"{p['slug']}-wide.svg", tone(wide(p)))
-    for i, skill in enumerate(PROFILE["skills"]):
-        write(ASSETS / "cards" / f"{skill['slug']}.svg", skill_card(skill, ENTRY + i % 2*(HANDOFF-.6)))
+    for skill in PROFILE["skills"]:
+        write(ASSETS / "cards" / f"{skill['slug']}.svg", skill_card(skill))
     if cached := cached_stats():
         write(ASSETS / "stats.svg", stats(cached))
 

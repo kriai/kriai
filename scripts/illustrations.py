@@ -166,7 +166,7 @@ def evidence():
         if i == 1:
             flat, up = "transform:none", "transform:translateY(-13px)"
             page = react("flag", [(0,flat),(1.75,flat),(1.95,"transform:translateY(-17px)"),(2.1,up),(6.5,up),(7.2,flat),(CYCLE,flat)],
-                         page + lit("outdated", 1.75, sheet % RED, 4.2), still=up)
+                         page + lit("outdated", 1.75, sheet % RED, 4.2), still=up, late=False)
         pages.append(page)
     lines = ''.join(f'M239 {79+i*8}l{w} {-w/2}' for i,w in enumerate([40,66,65,60,68,52,64,64,44,62,38]))
     into = "M0 11H262C300 11 306 32 306 62"

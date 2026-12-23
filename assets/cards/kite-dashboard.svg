@@ -7,8 +7,7 @@
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
     .strand {animation:undulate 8s ease-in-out infinite;transform-origin:288px 35px}
     @keyframes undulate {50% {transform:skewX(6deg) scaleY(.94)}}
-    svg {--start:0.7s}
-    .go {animation-duration:10s;animation-delay:var(--start);animation-iteration-count:infinite;animation-fill-mode:both}
+    .go {animation-duration:27.62s;animation-delay:-22.38s;animation-iteration-count:infinite;animation-fill-mode:both}
   </style>
   <clipPath id="frame"><rect width="480" height="360" rx="12"/></clipPath>
   <g clip-path="url(#frame)">
@@ -21,76 +20,76 @@
     </defs>
     <g clip-path="url(#art)">
     <path d="M35 190H435" stroke="#585955" stroke-dasharray="3 5"/>
-    <style>@keyframes gap {0% {opacity:0}15% {opacity:0}16.2% {opacity:1}65% {opacity:1}85% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:gap;animation-timing-function:ease-in-out"><path d="M70 141Q205 134 307 22L70 137Z" fill="#f44623" opacity=".2"/><path d="M96.7 138.6V124.2M122.7 134.0V111.5M148.0 127.3V99.2M172.7 118.6V87.2M196.8 107.8V75.5M220.1 94.8V64.1M242.8 79.8V53.1M264.9 62.6V42.3M286.3 43.3V31.9" stroke="#f44623" stroke-width="2"/></g>
+    <style>@keyframes gap {0% {opacity:0}4.1783% {opacity:0}4.5125% {opacity:1}18.106% {opacity:1}23.677% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:gap;animation-timing-function:ease-in-out"><path d="M70 141Q205 134 307 22L70 137Z" fill="#f44623" opacity=".2"/><path d="M96.7 138.6V124.2M122.7 134.0V111.5M148.0 127.3V99.2M172.7 118.6V87.2M196.8 107.8V75.5M220.1 94.8V64.1M242.8 79.8V53.1M264.9 62.6V42.3M286.3 43.3V31.9" stroke="#f44623" stroke-width="2"/></g>
     <path d="M56 144L319 16" stroke="#191a19" stroke-width="1.6" stroke-dasharray="5 4"/>
     <text transform="translate(140 91) rotate(-26)" font-size="15" fill="#585955">priced in</text>
     <g stroke-linejoin="round">
         <g transform="translate(62 170)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V20H0Z" fill="#191a19"/>
-          <style>@keyframes step0 {0% {opacity:0}4.5% {opacity:0}5.7% {opacity:1}9.5% {opacity:1}29.5% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step0;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V20H0Z" fill="#f44623"/></g>
+          <style>@keyframes step0 {0% {opacity:0}1.2535% {opacity:0}1.5877% {opacity:1}2.6462% {opacity:1}8.2173% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step0;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V20H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V4L26 20Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V4L26 20Z" fill="url(#hatch)"/>
         </g>
         <g transform="translate(94 158)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V32H0Z" fill="#191a19"/>
-          <style>@keyframes step1 {0% {opacity:0}6% {opacity:0}7.2% {opacity:1}11% {opacity:1}31% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step1;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V32H0Z" fill="#f44623"/></g>
+          <style>@keyframes step1 {0% {opacity:0}1.6713% {opacity:0}2.0056% {opacity:1}3.0641% {opacity:1}8.6351% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step1;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V32H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V16L26 32Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V16L26 32Z" fill="url(#hatch)"/>
         </g>
         <g transform="translate(126 146)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V44H0Z" fill="#191a19"/>
-          <style>@keyframes step2 {0% {opacity:0}7.5% {opacity:0}8.7% {opacity:1}12.5% {opacity:1}32.5% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step2;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V44H0Z" fill="#f44623"/></g>
+          <style>@keyframes step2 {0% {opacity:0}2.0891% {opacity:0}2.4234% {opacity:1}3.4819% {opacity:1}9.0529% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step2;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V44H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V28L26 44Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V28L26 44Z" fill="url(#hatch)"/>
         </g>
         <g transform="translate(158 134)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V56H0Z" fill="#191a19"/>
-          <style>@keyframes step3 {0% {opacity:0}9% {opacity:0}10.2% {opacity:1}14% {opacity:1}34% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step3;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V56H0Z" fill="#f44623"/></g>
+          <style>@keyframes step3 {0% {opacity:0}2.507% {opacity:0}2.8412% {opacity:1}3.8997% {opacity:1}9.4708% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step3;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V56H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V40L26 56Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V40L26 56Z" fill="url(#hatch)"/>
         </g>
         <g transform="translate(190 122)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V68H0Z" fill="#191a19"/>
-          <style>@keyframes step4 {0% {opacity:0}10.5% {opacity:0}11.7% {opacity:1}15.5% {opacity:1}35.5% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step4;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V68H0Z" fill="#f44623"/></g>
+          <style>@keyframes step4 {0% {opacity:0}2.9248% {opacity:0}3.2591% {opacity:1}4.3175% {opacity:1}9.8886% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step4;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V68H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V52L26 68Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V52L26 68Z" fill="url(#hatch)"/>
         </g>
         <g transform="translate(222 110)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V80H0Z" fill="#191a19"/>
-          <style>@keyframes step5 {0% {opacity:0}12% {opacity:0}13.2% {opacity:1}17% {opacity:1}37% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step5;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V80H0Z" fill="#f44623"/></g>
+          <style>@keyframes step5 {0% {opacity:0}3.3426% {opacity:0}3.6769% {opacity:1}4.7354% {opacity:1}10.306% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step5;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V80H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V64L26 80Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V64L26 80Z" fill="url(#hatch)"/>
         </g>
         <g transform="translate(254 98)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V92H0Z" fill="#191a19"/>
-          <style>@keyframes step6 {0% {opacity:0}13.5% {opacity:0}14.7% {opacity:1}18.5% {opacity:1}38.5% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step6;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V92H0Z" fill="#f44623"/></g>
+          <style>@keyframes step6 {0% {opacity:0}3.7604% {opacity:0}4.0947% {opacity:1}5.1532% {opacity:1}10.724% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step6;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V92H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V76L26 92Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V76L26 92Z" fill="url(#hatch)"/>
         </g>
         <g transform="translate(286 86)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V104H0Z" fill="#191a19"/>
-          <style>@keyframes step7 {0% {opacity:0}15% {opacity:0}16.2% {opacity:1}20% {opacity:1}40% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step7;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V104H0Z" fill="#f44623"/></g>
+          <style>@keyframes step7 {0% {opacity:0}4.1783% {opacity:0}4.5125% {opacity:1}5.571% {opacity:1}11.142% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step7;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V104H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V88L26 104Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V88L26 104Z" fill="url(#hatch)"/>
         </g>
         <g transform="translate(318 74)" stroke="#191a19" stroke-width="1.3">
           <path d="M0 0l34-16h26L26 0Z" fill="#f6f5ef"/>
           <path d="M0 0h26V116H0Z" fill="#191a19"/>
-          <style>@keyframes step8 {0% {opacity:0}16.5% {opacity:0}17.7% {opacity:1}21.5% {opacity:1}41.5% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step8;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V116H0Z" fill="#f44623"/></g>
+          <style>@keyframes step8 {0% {opacity:0}4.5961% {opacity:0}4.9304% {opacity:1}5.9889% {opacity:1}11.56% {opacity:0}100% {opacity:0}}</style><g class="go" style="animation-name:step8;animation-timing-function:ease-in-out;opacity:0"><path d="M0 0h26V116H0Z" fill="#f44623"/></g>
           <path d="M26 0l34-16V100L26 116Z" fill="#f6f5ef"/>
           <path d="M26 0l34-16V100L26 116Z" fill="url(#hatch)"/>
         </g></g>
     <path d="M0 140.5C30 140.5 45 142 70 141Q205 134 307 22C320 8 345 11 480 11" fill="none" stroke="#f44623" stroke-width="2.6"/>
-    <style>@keyframes ride {0% {transform:translate(-28.8px,140.4px) rotate(0.1deg) scale(1.00)}0.6% {transform:translate(-16.0px,140.5px) rotate(0.1deg) scale(1.00)}1.21% {transform:translate(-3.0px,140.5px) rotate(0.1deg) scale(1.00)}1.81% {transform:translate(9.7px,140.6px) rotate(0.7deg) scale(1.00)}2.42% {transform:translate(22.7px,140.8px) rotate(1.3deg) scale(1.00)}3.02% {transform:translate(35.5px,141.1px) rotate(1.4deg) scale(1.00)}3.63% {transform:translate(48.4px,141.3px) rotate(0.4deg) scale(1.00)}4.23% {transform:translate(61.2px,141.3px) rotate(-1.1deg) scale(1.00)}4.84% {transform:translate(74.2px,140.7px) rotate(-3.5deg) scale(1.00)}5% {transform:translate(77.6px,140.5px) rotate(-4.0deg) scale(1.00)}5.44% {transform:translate(86.3px,134.1px) rotate(-3.4deg) scale(1.00)}6.05% {transform:translate(98.2px,126.8px) rotate(4.3deg) scale(1.00)}6.65% {transform:translate(109.7px,121.4px) rotate(16.9deg) scale(1.00)}7.26% {transform:translate(121.6px,117.8px) rotate(32.5deg) scale(1.00)}7.86% {transform:translate(133.6px,116.1px) rotate(47.6deg) scale(1.00)}8.47% {transform:translate(146.5px,116.0px) rotate(60.3deg) scale(1.00)}9.07% {transform:translate(160.2px,117.4px) rotate(67.8deg) scale(1.00)}9.5% {transform:translate(170.6px,119.4px) rotate(68.7deg) scale(1.00)}9.67% {transform:translate(174.0px,118.1px) rotate(-22.5deg) scale(1.00)}10% {transform:translate(180.5px,115.4px) rotate(-23.7deg) scale(1.00)}10.28% {transform:translate(184.5px,109.9px) rotate(-24.1deg) scale(1.00)}10.88% {transform:translate(193.2px,99.1px) rotate(-19.5deg) scale(1.00)}11.49% {transform:translate(202.5px,89.6px) rotate(-9.5deg) scale(1.00)}12.09% {transform:translate(211.8px,81.6px) rotate(2.5deg) scale(1.00)}12.7% {transform:translate(222.2px,74.7px) rotate(17.1deg) scale(1.00)}13.3% {transform:translate(233.1px,69.0px) rotate(30.7deg) scale(1.00)}13.91% {transform:translate(245.2px,64.4px) rotate(41.6deg) scale(1.00)}14.51% {transform:translate(258.3px,60.7px) rotate(48.1deg) scale(1.00)}15% {transform:translate(269.8px,58.4px) rotate(49.5deg) scale(1.00)}15.12% {transform:translate(271.8px,56.7px) rotate(-41.5deg) scale(1.00)}15.72% {transform:translate(281.2px,48.1px) rotate(-42.7deg) scale(1.00)}16.33% {transform:translate(290.6px,39.1px) rotate(-44.7deg) scale(1.00)}16.93% {transform:translate(299.5px,30.0px) rotate(-46.3deg) scale(1.00)}17% {transform:translate(300.5px,28.9px) rotate(-46.3deg) scale(1.00)}17.53% {transform:translate(309.3px,19.9px) rotate(-37.6deg) scale(1.00)}18.14% {transform:translate(322.3px,13.9px) rotate(-11.6deg) scale(1.00)}18.74% {transform:translate(336.4px,11.9px) rotate(-5.1deg) scale(1.00)}19.35% {transform:translate(350.9px,11.1px) rotate(-2.0deg) scale(1.00)}19.95% {transform:translate(365.1px,10.8px) rotate(-0.6deg) scale(1.00)}20.56% {transform:translate(379.6px,10.7px) rotate(-0.1deg) scale(1.00)}21.16% {transform:translate(393.9px,10.7px) rotate(0.1deg) scale(1.00)}21.77% {transform:translate(408.4px,10.8px) rotate(0.2deg) scale(1.00)}22.37% {transform:translate(422.6px,10.8px) rotate(0.3deg) scale(1.00)}22.98% {transform:translate(437.1px,10.9px) rotate(0.2deg) scale(1.00)}23.58% {transform:translate(451.3px,11.0px) rotate(0.1deg) scale(1.00)}24.19% {transform:translate(465.8px,11.0px) rotate(0.1deg) scale(1.00)}24.79% {transform:translate(480.1px,11.0px) rotate(0.0deg) scale(1.00)}25.4% {transform:translate(494.6px,11.0px) rotate(0.0deg) scale(1.00)}26% {transform:translate(508.8px,11.0px) rotate(0.0deg) scale(1.00)}100% {transform:translate(508.8px,11.0px) rotate(0.0deg) scale(1.00)}}</style><g class="go ride" transform="translate(203.8 104.1) rotate(-27.8)" style="animation-name:ride;animation-timing-function:linear"><rect class="block" x="-9.0" y="-9.0" width="18" height="18" rx="2.5" fill="#f44623"/></g>
-    <style>@keyframes cheer {0% {transform:none}18.5% {transform:none}20.1% {transform:translateY(-9px)}21.7% {transform:none}22.9% {transform:translateY(-3.1px)}24.1% {transform:none}100% {transform:none}}</style><g class="go" style="animation-name:cheer;animation-timing-function:ease-in-out">
+    <style>@keyframes ride {0% {transform:translate(-28.8px,140.4px) rotate(0.1deg) scale(1.00)}0.16713% {transform:translate(-16.0px,140.5px) rotate(0.1deg) scale(1.00)}0.33705% {transform:translate(-3.0px,140.5px) rotate(0.1deg) scale(1.00)}0.50418% {transform:translate(9.7px,140.6px) rotate(0.7deg) scale(1.00)}0.67409% {transform:translate(22.7px,140.8px) rotate(1.3deg) scale(1.00)}0.84123% {transform:translate(35.5px,141.1px) rotate(1.4deg) scale(1.00)}1.0111% {transform:translate(48.4px,141.3px) rotate(0.4deg) scale(1.00)}1.1783% {transform:translate(61.2px,141.3px) rotate(-1.1deg) scale(1.00)}1.3482% {transform:translate(74.2px,140.7px) rotate(-3.5deg) scale(1.00)}1.3928% {transform:translate(77.6px,140.5px) rotate(-4.0deg) scale(1.00)}1.5153% {transform:translate(86.3px,134.1px) rotate(-3.4deg) scale(1.00)}1.6852% {transform:translate(98.2px,126.8px) rotate(4.3deg) scale(1.00)}1.8524% {transform:translate(109.7px,121.4px) rotate(16.9deg) scale(1.00)}2.0223% {transform:translate(121.6px,117.8px) rotate(32.5deg) scale(1.00)}2.1894% {transform:translate(133.6px,116.1px) rotate(47.6deg) scale(1.00)}2.3593% {transform:translate(146.5px,116.0px) rotate(60.3deg) scale(1.00)}2.5265% {transform:translate(160.2px,117.4px) rotate(67.8deg) scale(1.00)}2.6462% {transform:translate(170.6px,119.4px) rotate(68.7deg) scale(1.00)}2.6936% {transform:translate(174.0px,118.1px) rotate(-22.5deg) scale(1.00)}2.7855% {transform:translate(180.5px,115.4px) rotate(-23.7deg) scale(1.00)}2.8635% {transform:translate(184.5px,109.9px) rotate(-24.1deg) scale(1.00)}3.0306% {transform:translate(193.2px,99.1px) rotate(-19.5deg) scale(1.00)}3.2006% {transform:translate(202.5px,89.6px) rotate(-9.5deg) scale(1.00)}3.3677% {transform:translate(211.8px,81.6px) rotate(2.5deg) scale(1.00)}3.5376% {transform:translate(222.2px,74.7px) rotate(17.1deg) scale(1.00)}3.7047% {transform:translate(233.1px,69.0px) rotate(30.7deg) scale(1.00)}3.8747% {transform:translate(245.2px,64.4px) rotate(41.6deg) scale(1.00)}4.0418% {transform:translate(258.3px,60.7px) rotate(48.1deg) scale(1.00)}4.1783% {transform:translate(269.8px,58.4px) rotate(49.5deg) scale(1.00)}4.2117% {transform:translate(271.8px,56.7px) rotate(-41.5deg) scale(1.00)}4.3788% {transform:translate(281.2px,48.1px) rotate(-42.7deg) scale(1.00)}4.5487% {transform:translate(290.6px,39.1px) rotate(-44.7deg) scale(1.00)}4.7159% {transform:translate(299.5px,30.0px) rotate(-46.3deg) scale(1.00)}4.7354% {transform:translate(300.5px,28.9px) rotate(-46.3deg) scale(1.00)}4.883% {transform:translate(309.3px,19.9px) rotate(-37.6deg) scale(1.00)}5.0529% {transform:translate(322.3px,13.9px) rotate(-11.6deg) scale(1.00)}5.2201% {transform:translate(336.4px,11.9px) rotate(-5.1deg) scale(1.00)}5.39% {transform:translate(350.9px,11.1px) rotate(-2.0deg) scale(1.00)}5.5571% {transform:translate(365.1px,10.8px) rotate(-0.6deg) scale(1.00)}5.727% {transform:translate(379.6px,10.7px) rotate(-0.1deg) scale(1.00)}5.8942% {transform:translate(393.9px,10.7px) rotate(0.1deg) scale(1.00)}6.0641% {transform:translate(408.4px,10.8px) rotate(0.2deg) scale(1.00)}6.2312% {transform:translate(422.6px,10.8px) rotate(0.3deg) scale(1.00)}6.4011% {transform:translate(437.1px,10.9px) rotate(0.2deg) scale(1.00)}6.5682% {transform:translate(451.3px,11.0px) rotate(0.1deg) scale(1.00)}6.7382% {transform:translate(465.8px,11.0px) rotate(0.1deg) scale(1.00)}6.9053% {transform:translate(480.1px,11.0px) rotate(0.0deg) scale(1.00)}7.0752% {transform:translate(494.6px,11.0px) rotate(0.0deg) scale(1.00)}7.2423% {transform:translate(508.8px,11.0px) rotate(0.0deg) scale(1.00)}100% {transform:translate(508.8px,11.0px) rotate(0.0deg) scale(1.00)}}</style><g class="go ride" transform="translate(203.8 104.1) rotate(-27.8)" style="animation-name:ride;animation-timing-function:linear"><rect class="block" x="-9.0" y="-9.0" width="18" height="18" rx="2.5" fill="#f44623"/></g>
+    <style>@keyframes cheer {0% {transform:none}5.1532% {transform:none}5.5989% {transform:translateY(-9px)}6.0446% {transform:none}6.3788% {transform:translateY(-3.1px)}6.7131% {transform:none}100% {transform:none}}</style><g class="go" style="animation-name:cheer;animation-timing-function:ease-in-out">
     <g transform="translate(348 68) scale(-0.48 0.48)" fill="#191a19">
       <path d="M-5 -83Q-13 -97 -3 -100Q7 -102 8 -95L10 -90H8Q9 -84 3 -84L4 -80
                Q11 -77 11 -68L13 -51 10 -44 8 -61 10 -40Q2 -36 -11 -41L-10 -58

@@ -1,29 +1,46 @@
 """The red block that rides the thread, and the timing the drawings react to.
 
-Browsers start an image's clock when it first scrolls into view, so separate
-images can't share one timeline. Each row runs its own loop instead: the block
-arrives as the row appears, and the right-hand card waits for the left one.
-All times are seconds after the block enters the panel.
+Every image runs the same long loop and waits its turn, so one block appears to
+travel down the page. The images stay separate, which keeps each card clickable.
+Each image keeps its own clock, so one that loads late runs slightly behind.
+Between visits a card shows its finished state, then resets just before the
+block arrives.
+
+All times are seconds after the block enters the panel, before SPEED is applied.
 """
 
 import re
 from bisect import bisect_left
 from math import atan2, cos, degrees, hypot, sin
 
-CYCLE = 10
-ENTRY = .7
-HANDOFF = 2.6  # when the block leaves a half-width card
+SPEED = 1.3
+OVERLAP = .1  # the next panel starts as the block slips out of this one
+# How long the block spends in each panel, in page order.
+PANELS = {"header": 3.4, "high-signal": 3.1, "kite-dashboard": 2.6, "evidence-intelligence": 2.6,
+          "trove": 2.6, "full-page-screenshot": 2.6, "pixeltasks": 2.6, "design-skill": 2,
+          "realtone": 2.2, "how-i-work": 5.7, "stats": 2.6, "footer": 3.6}
+CYCLE = round(sum(PANELS.values()) - OVERLAP*len(PANELS) + 1.5, 2)
+SCENE = 10  # drawings are timed as a 10 second scene, stretched to fill the loop
 
 
-def clock(delay=ENTRY):
+def clock(panel):
+    names = list(PANELS)
+    start = .5 + sum(PANELS[n] - OVERLAP for n in names[:names.index(panel)])
+    # Starting part-way through the loop shows the finished state while waiting.
     return f"""
-    svg {{--start:{delay:g}s}}
-    .go {{animation-duration:{CYCLE}s;animation-delay:var(--start);animation-iteration-count:infinite;animation-fill-mode:both}}"""
+    .go {{animation-duration:{CYCLE/SPEED:.2f}s;animation-delay:{(start-CYCLE)/SPEED:.2f}s;animation-iteration-count:infinite;animation-fill-mode:both}}"""
 
 
-def react(name, frames, markup="", origin=None, ease="ease-in-out", still=""):
+def hold(t):
+    """Resets late in a scene move to the end of the loop."""
+    return t + CYCLE - SCENE if 6 < t <= SCENE else t
+
+
+def react(name, frames, markup="", origin=None, ease="ease-in-out", still="", late=True):
     """Animate markup with (seconds, css) frames. Without animation it shows the still css."""
-    keys = "".join(f"{t/CYCLE*100:.4g}% {{{css}}}" for t, css in frames)
+    if late:
+        frames = [(hold(t), css) for t, css in frames]
+    keys = "".join(f"{t/CYCLE*100:.5g}% {{{css}}}" for t, css in frames)
     style = f"animation-name:{name};animation-timing-function:{ease}"
     if origin:
         style += f";transform-origin:{origin[0]}px {origin[1]}px"
@@ -32,11 +49,11 @@ def react(name, frames, markup="", origin=None, ease="ease-in-out", still=""):
     return f'<style>@keyframes {name} {{{keys}}}</style><g class="go" style="{style}">{markup}</g>'
 
 
-def lit(name, at, markup, hold=3.2, still=""):
+def lit(name, at, markup, stay=3.2, still=""):
     """Red that switches on when the block arrives, then cools away."""
     return react(name, [(0, "opacity:0"), (at, "opacity:0"), (at+.12, "opacity:1"),
-                        (at+hold, "opacity:1"), (min(at+hold+2, CYCLE-.1), "opacity:0"),
-                        (CYCLE, "opacity:0")], markup, still=still)
+                        (at+stay, "opacity:1"), (at+stay+2, "opacity:0"),
+                        (CYCLE, "opacity:0")], markup, still=still, late=False)
 
 
 def bounce(name, at, markup, height=9):
