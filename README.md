@@ -35,7 +35,7 @@
 <p align="center">
   <picture><img src="assets/stats.svg" width="100%" alt="GitHub stats"/></picture>
   <br/>
-  <sub>Stats updated <!-- updated -->22 Dec 2026<!-- /updated --></sub>
+  <sub>Stats updated <!-- updated -->23 Dec 2026<!-- /updated --></sub>
 </p>
 
 <!-- recent:start -->
