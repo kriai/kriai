@@ -35,11 +35,11 @@
 <p align="center">
   <picture><img src="assets/stats.svg" width="100%" alt="GitHub stats"/></picture>
   <br/>
-  <sub>Stats updated <!-- updated -->24 Dec 2026<!-- /updated --></sub>
+  <sub>Stats updated <!-- updated -->25 Dec 2026<!-- /updated --></sub>
 </p>
 
 <!-- recent:start -->
-<p align="center"><sub>Recent push · <a href="https://github.com/kriai/high-signal-dashboard">high-signal-dashboard</a> · 16 Dec 2026</sub></p>
+<p align="center"><sub>Recent push · <a href="https://github.com/kriai/claude-commander">claude-commander</a> · 24 Dec 2026</sub></p>
 <!-- recent:end -->
 
 <p align="center">
